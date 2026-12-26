@@ -148,6 +148,7 @@
         '<p>' + (n ? "Mock exams finished: " + n + " of " + D.exams.length + " · average best score " + Math.round(avg / n) + "%" : "No mock exam finished yet.") + '</p>' +
         '<p>' + (Object.keys(dict).length ? "Dictation lessons practised: " + Object.keys(dict).length : "No dictation lesson practised yet.") + '</p>' +
       '</div>' +
+      fullExamCard() +
       '<div class="zl-grid">' +
         card("听写 · Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
         card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
@@ -801,7 +802,9 @@
       : "Put the chunks in order to build a full sentence. Each one practises a grammar point, and the answer line explains it.";
     var html = '<p class="zl-eyebrow">' + esc(title) + '</p>' +
       '<h1>' + (kind === "fix" ? "Find the mistake" : "Build the sentence") + '</h1>' +
-      '<p>' + esc(lead) + '</p><div class="zl-grid">';
+      '<p>' + esc(lead) + '</p>' +
+      fullExamCard('آزمون جامع کل کتاب · همه نوع سوال از همه‌ی درس‌ها') +
+      '<div class="zl-grid">';
     scopes.forEach(function (sc) {
       var n = pool.filter(function (it) { return it.scope === sc; }).length;
       html += '<a class="zl-card zl-card--link" href="#/exam/' + kind + '/' + encodeURIComponent(sc) + '">' +
@@ -888,21 +891,55 @@
   }
 
   /* -------------------------------------------------------------------- exams */
+  function extraExam(id) {
+    var found = null;
+    (D.extraExams || []).forEach(function (e) { if (e.id === id) found = e; });
+    return found;
+  }
+
+  function extraExamCard(id, heading, sub) {
+    var ex = extraExam(id);
+    if (!ex) return "";
+    var total = flattenExam(ex).length;
+    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/test/' + ex.id + '">' +
+      '<h3>' + esc(heading) + '</h3>' +
+      '<p>' + esc(sub) + '</p>' +
+      '<div class="zl-card__meta"><span class="zl-pill">' + total + ' questions</span>' +
+      '<span class="zl-pill">Lessons 1–28</span><span class="zl-pill">' + ex.minutes + ' min</span></div></a>';
+  }
+
+  function fullExamCard(sub) {
+    return extraExamCard("full", "آزمون جامع کل کتاب · Full-book exam",
+      sub || "Every question type — radicals, pinyin, characters, measure words, grammar, sentence building, mistakes, patterns, reading and listening — from all 28 lessons in one paper.");
+  }
+
+  function examCard(ex, hist, badge, cls) {
+    var h = hist[ex.id];
+    var total = flattenExam(ex).length;
+    return '<a class="zl-card zl-card--link' + (cls ? " " + cls : "") + '" href="#/exam/test/' + ex.id + '">' +
+      '<h3>' + esc(ex.title) + '</h3>' +
+      '<p>' + esc(ex.scope) + ' · ' + ex.minutes + ' min</p>' +
+      '<div class="zl-card__meta"><span class="zl-pill">' + total + ' questions</span>' +
+      (badge ? '<span class="zl-pill">' + esc(badge) + '</span>' : "") +
+      (h ? '<span class="zl-pill ' + (h.best >= 85 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>' : "") +
+      '</div></a>';
+  }
+
   function renderTests() {
     var hist = read(K_EXAM, {});
     var perPaper = D.exams.length ? flattenExam(D.exams[0]).length : 0;
-    var html = '<p class="zl-eyebrow">模拟考试 · Mock exams</p><h1>' + D.exams.length + ' papers, ' + perPaper + ' questions each</h1>' +
-      '<p>Every paper has ten parts: build characters from parts, write the pinyin, write the character from the pinyin, choose the measure word, choose the grammar word, build a sentence, find the mistake, build a sentence with a set pattern, read a story and answer, and listening. You see the explanation straight after each question.</p>' +
-      '<div class="zl-grid">';
+    var extras = D.extraExams || [];
+    var html = '<p class="zl-eyebrow">模拟考试 · Mock exams</p><h1>' + D.exams.length + ' papers, ' + perPaper + ' questions each' + (extras.length ? ' + ' + extras.length + ' whole-book papers' : '') + '</h1>' +
+      '<p>Every paper has ten parts: build characters from parts, write the pinyin, write the character from the pinyin, choose the measure word, choose the grammar word, build a sentence, find the mistake, build a sentence with a set pattern, read a story and answer, and listening. You see the explanation straight after each question.</p>';
+    if (extras.length) {
+      html += '<h2>آزمون کل کتاب · Whole book</h2>' +
+        '<p>These two papers take questions from every lesson (1–28) instead of one band: one covers all the question types, the other is reading only.</p><div class="zl-grid">';
+      extras.forEach(function (ex) { html += examCard(ex, hist, "whole book", "zl-card--hero"); });
+      html += '</div>';
+    }
+    html += '<h2>آزمون‌های درسی · One paper per lesson band</h2><div class="zl-grid">';
     D.exams.forEach(function (ex) {
-      var h = hist[ex.id];
-      var total = flattenExam(ex).length;
-      html += '<a class="zl-card zl-card--link" href="#/exam/test/' + ex.id + '">' +
-        '<h3>' + esc(ex.title) + '</h3>' +
-        '<p>' + esc(ex.scope) + ' · ' + ex.minutes + ' min</p>' +
-        '<div class="zl-card__meta"><span class="zl-pill">' + total + ' questions</span>' +
-        (h ? '<span class="zl-pill ' + (h.best >= 85 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>' : "") +
-        '</div></a>';
+      html += examCard(ex, hist, "");
     });
     html += '</div>';
     body.innerHTML = html;
@@ -921,7 +958,7 @@
 
   function startExam(id) {
     var ex = null;
-    D.exams.forEach(function (e) { if (e.id === id) ex = e; });
+    D.exams.concat(D.extraExams || []).forEach(function (e) { if (e.id === id) ex = e; });
     if (!ex) { renderTests(); return; }
     S.exam = { exam: ex, queue: flattenExam(ex), i: 0, right: 0, wrong: [], startedAt: Date.now() };
     renderExamQ();
@@ -1001,7 +1038,10 @@
   /* ------------------------------------------------------------------- stories */
   function renderStories() {
     var html = '<p class="zl-eyebrow">故事 · Stories</p><h1>Read with the words you know</h1>' +
-      '<p>Each story only uses vocabulary up to its lesson, so you can read it without a dictionary.</p><div class="zl-grid">';
+      '<p>Each story only uses vocabulary up to its lesson, so you can read it without a dictionary.</p>' +
+      extraExamCard("reading", "آزمون داستان · Reading exam, whole book",
+        "Eight stories, one from every lesson band, with four questions each — a full reading paper across the whole book.") +
+      '<div class="zl-grid">';
     D.stories.forEach(function (st) {
       html += '<a class="zl-card zl-card--link" href="#/exam/story/' + st.id + '">' +
         '<h3 lang="zh-CN">' + esc(st.title) + '</h3>' +

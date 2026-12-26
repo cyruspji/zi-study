@@ -362,10 +362,98 @@ def main():
         for sec in ex["sections"]:
             sec["items"] = clean(sec["items"])
 
+    # ---------------------------------------------------------------- extra exams
+    # Two whole-book papers: one with every kind of question, one that is only
+    # reading — each of them walks through all eight lesson bands.
+    def round_robin(bank, n):
+        """n items drawn across all eight lesson bands, evenly spread over the book."""
+        if n >= len(BANDS):
+            order = [i % len(BANDS) for i in range(n)]
+        else:                              # fewer items than bands: spread them out
+            last = len(BANDS) - 1
+            order = [(i * last) // max(1, n - 1) for i in range(n)]
+        out = []
+        for i, b in enumerate(order):
+            src = bank.get(b, [])
+            if not src:
+                errors.append("round robin: band %d has no items" % b)
+                continue
+            out.append(src[(i // len(BANDS)) % len(src)])
+        return out
+
+    stories_by_band = {}
+    for st in stories:
+        stories_by_band.setdefault(st["_band"], []).append(st)
+
+    full_sections = [
+        {"kind": "radical", "title": "Part 1 · Build characters from parts",
+         "hint": "All eight lesson bands: look at the parts, then choose the character (or the parts that build it).",
+         "items": round_robin(radical, 10)},
+        {"kind": "pinyin", "title": "Part 2 · Write the pinyin",
+         "hint": "Type the pinyin with tone marks. Tone numbers (ni3) are accepted.",
+         "items": round_robin(pinyin, 10)},
+        {"kind": "hanzi", "title": "Part 3 · Write the character",
+         "hint": "You see the pinyin and the meaning. Type the character or write it on the pad.",
+         "items": round_robin(hanzi, 10)},
+        {"kind": "mc", "title": "Part 4 · Measure words",
+         "hint": "Choose the measure word that fits the noun.",
+         "items": round_robin(measure, 10)},
+        {"kind": "mc", "title": "Part 5 · Grammar",
+         "hint": "Choose the word that completes the sentence.",
+         "items": round_robin(grammar, 10)},
+        {"kind": "build", "title": "Part 6 · Build the sentence",
+         "hint": "Tap the chunks in the right order.",
+         "items": round_robin(build_general, 14)},
+        {"kind": "fix", "title": "Part 7 · Find the mistake",
+         "hint": "One word is wrong, or two words have swapped places.",
+         "items": round_robin(fix_by_band, 14)},
+        {"kind": "build", "title": "Part 8 · Build with a grammar pattern",
+         "hint": "Each sentence practises one grammar pattern. Read the pattern label first.",
+         "items": round_robin(build_pattern, 8)},
+    ]
+    for title, band in (("Part 9 · Reading · lower lessons", 2), ("Part 10 · Reading · higher lessons", 7)):
+        st = stories_by_band[band][0]
+        full_sections.append({
+            "kind": "read", "title": title, "hint": "Read the story, then answer.",
+            "passage": {"title": st["title"], "lines": st["lines"]},
+            "items": st["items"][:4],
+        })
+    full_sections.append({
+        "kind": "listen", "title": "Part 11 · Listening", "hint": "Listen, then choose.",
+        "items": round_robin(listen, 6),
+    })
+
+    full_exam = {
+        "id": "full", "title": "Full-book exam",
+        "scope": "Lessons 1–28 · every band", "lessons": [1, 28], "minutes": 60,
+        "sections": full_sections,
+    }
+
+    reading_sections = []
+    for b in range(len(BANDS)):
+        st = stories_by_band[b][0]
+        reading_sections.append({
+            "kind": "read", "title": "Story · " + BANDS[b]["scope"],
+            "hint": "Read the story, then answer.",
+            "passage": {"title": st["title"], "lines": st["lines"]},
+            "items": st["items"][:4],
+        })
+    reading_exam = {
+        "id": "reading", "title": "Reading exam · whole book",
+        "scope": "Lessons 1–28 · eight stories", "lessons": [1, 28], "minutes": 45,
+        "sections": reading_sections,
+    }
+
+    extra_exams = [full_exam, reading_exam]
+    for ex in extra_exams:
+        for sec in ex["sections"]:
+            sec["items"] = clean(sec["items"])
+
     data = {
         "generated": "2026-12-25",
         "vocab": vocab,
         "exams": exams,
+        "extraExams": extra_exams,
         "fixPool": clean(fix_items),
         "buildPool": clean([x for lst in build_general.values() for x in lst] +
                            [x for lst in build_pattern.values() for x in lst]),
@@ -398,6 +486,7 @@ def main():
         "stories": len(data["stories"]),
         "story_questions": [len(s["items"]) for s in data["stories"]],
         "story_lines": [len(s["lines"]) for s in data["stories"]],
+        "extra_exams": [(e["id"], sum(len(x["items"]) for x in e["sections"])) for e in data["extraExams"]],
     }
     print(json.dumps(counts, ensure_ascii=False))
 
