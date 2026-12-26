@@ -103,6 +103,7 @@
   function sync() {
     lastHash = location.hash || "#/";
     var p = path();
+    window.setTimeout(centerActiveNav, 150);
     if (p === "/exam" || p.indexOf("/exam/") === 0) {
       root.hidden = false;
       document.documentElement.style.overflow = "hidden";
@@ -123,7 +124,7 @@
     root.scrollTop = 0;
     if (view === "dictation") { arg ? startDictation(arg) : renderDictationIndex(); return; }
     if (view === "fix") { startFix(arg); return; }
-    if (view === "build") { startBuild(); return; }
+    if (view === "build") { startBuild(arg); return; }
     if (view === "tests") { renderTests(); return; }
     if (view === "test") { startExam(arg); return; }
     if (view === "stories") { renderStories(); return; }
@@ -138,20 +139,21 @@
     var bestList = D.exams.map(function (e) { return exams[e.id] ? exams[e.id].best : null; });
     var avg = 0, n = 0;
     bestList.forEach(function (b) { if (b != null) { avg += b; n++; } });
+    var perPaper = D.exams.length ? flattenExam(D.exams[0]).length : 0;
     body.innerHTML =
       '<p class="zl-eyebrow">Zi · Exam Lab</p>' +
       '<h1>练习与考试</h1>' +
-      '<p>Everything here is built from the 620 words in your course: handwriting dictation, error hunting, sentence building, eight mock exams and graded stories.</p>' +
+      '<p>Everything here is built from the ' + D.vocab.length + ' words in your course: handwriting dictation, error hunting, sentence building, ' + D.exams.length + ' mock exams and ' + D.stories.length + ' graded stories.</p>' +
       '<div class="zl-card"><h3>Progress on this device</h3>' +
         '<p>' + (n ? "Mock exams finished: " + n + " of " + D.exams.length + " · average best score " + Math.round(avg / n) + "%" : "No mock exam finished yet.") + '</p>' +
         '<p>' + (Object.keys(dict).length ? "Dictation lessons practised: " + Object.keys(dict).length : "No dictation lesson practised yet.") + '</p>' +
       '</div>' +
       '<div class="zl-grid">' +
         card("听写 · Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
-        card("找错改错 · Find the Mistake", "24 sentences with one error each. Tap the wrong word and choose the correction.", "#/exam/fix", "24 sentences") +
-        card("连词成句 · Build Sentences", "24 scrambled sentences. Put the words in a natural order.", "#/exam/build", "24 sentences") +
-        card("模拟考试 · Mock Exams", "8 papers, 20 questions each: grammar, error hunting, sentence building, listening and reading.", "#/exam/tests", "8 papers · 160 questions") +
-        card("故事 · Stories", "8 short stories written with your course words, each with a glossary and two questions.", "#/exam/stories", "8 stories") +
+        card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
+        card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
+        card("模拟考试 · Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
+        card("故事 · Stories", D.stories.length + " stories that grow with your lessons, each with a glossary and questions.", "#/exam/stories", D.stories.length + " stories") +
       '</div>';
   }
   function card(title, desc, href, meta) {
@@ -289,7 +291,8 @@
   }
 
   function attachPad(canvas, store) {
-    var ctx = canvas.getContext("2d");
+    var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+    if (!ctx) return { redraw: function () {}, size: function () {} };
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var cur = null;
     function size() {
@@ -352,6 +355,32 @@
     if (q.kind === "listen") return mountListen(host, q, hooks);
     if (q.kind === "fix") return mountFix(host, q, hooks);
     if (q.kind === "build") return mountBuild(host, q, hooks);
+    if (q.kind === "radical") return mountRadical(host, q, hooks);
+    if (q.kind === "pinyin") return mountPinyin(host, q, hooks);
+    if (q.kind === "hanzi") return mountHanzi(host, q, hooks);
+  }
+
+  function markOptions(box, item, idx) {
+    $$(".zl-opt", box).forEach(function (x, k) {
+      x.disabled = true;
+      if (k === item.answer) x.classList.add("is-right");
+      if (k === idx && idx !== item.answer) x.classList.add("is-wrong");
+    });
+  }
+
+  function optionButtons(box, item, zhSpan, onPick) {
+    (item.options || []).forEach(function (o, idx) {
+      var b = document.createElement("button");
+      b.className = "zl-opt";
+      b.type = "button";
+      b.innerHTML = '<b>' + "ABCD".charAt(idx) + '</b><span' + (zhSpan ? ' lang="zh-CN"' : "") + '>' + esc(o) + '</span>';
+      b.addEventListener("click", function () {
+        if (box.dataset.done) return;
+        box.dataset.done = "1";
+        onPick(idx, box);
+      });
+      box.appendChild(b);
+    });
   }
 
   function qHeader(q) {
@@ -616,11 +645,185 @@
     return r;
   }
 
+  /* ------------------------------------------------------- radicals and writing */
+  function mountRadical(host, q, hooks) {
+    var item = q.item;
+    var parts = item.parts || null;
+    var head = parts
+      ? '<div class="zl-parts">' + parts.map(function (p) { return '<span lang="zh-CN">' + esc(p) + '</span>'; }).join('<i>+</i>') + '</div>'
+      : '<div class="zl-q zl-q--sent zl-zh" lang="zh-CN">' + esc(item.char) + '</div>';
+    host.innerHTML = qHeader(q) +
+      '<p class="zl-prompt">' + esc(item.q || "Choose the character.") + '</p>' + head +
+      '<div class="zl-options"></div>';
+    var box = $(".zl-options", host);
+    optionButtons(box, item, true, function (idx) {
+      var correct = idx === item.answer;
+      markOptions(box, item, idx);
+      var fb = document.createElement("div");
+      fb.innerHTML = feedbackHTML(correct, item.why || "",
+        '<p class="zl-zh" lang="zh-CN">' + esc(item.options[item.answer]) + '</p>');
+      host.appendChild(fb.firstChild);
+      hooks.onAnswer && hooks.onAnswer(correct);
+      if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+    });
+  }
+
+  var MARKS = {
+    a: ["ā", "á", "ǎ", "à"], e: ["ē", "é", "ě", "è"], i: ["ī", "í", "ǐ", "ì"],
+    o: ["ō", "ó", "ǒ", "ò"], u: ["ū", "ú", "ǔ", "ù"], "\u00fc": ["ǖ", "ǘ", "ǚ", "ǜ"]
+  };
+  function tonedSyllable(tok) {
+    var m = /^([a-züv:]+)([0-5])$/.exec(tok);
+    if (!m) return tok;
+    var base = m[1].replace(/u:/g, "\u00fc").replace(/v/g, "\u00fc");
+    var tone = parseInt(m[2], 10);
+    if (!tone) return base;
+    var at = -1;
+    if (base.indexOf("a") >= 0) at = base.indexOf("a");
+    else if (base.indexOf("e") >= 0) at = base.indexOf("e");
+    else if (base.indexOf("ou") >= 0) at = base.indexOf("o");
+    else {
+      for (var i = base.length - 1; i >= 0; i--) {
+        if ("iou\u00fc".indexOf(base.charAt(i)) >= 0) { at = i; break; }
+      }
+    }
+    if (at < 0) return base;
+    var v = base.charAt(at);
+    return base.slice(0, at) + MARKS[v][tone - 1] + base.slice(at + 1);
+  }
+  function normPinyin(s) {
+    var raw = String(s == null ? "" : s).toLowerCase().replace(/[\u2019'`\-\u00b7]/g, " ").replace(/\s+/g, " ").trim();
+    if (!raw) return "";
+    return raw.split(" ").map(tonedSyllable).join("").replace(/v/g, "\u00fc");
+  }
+
+  function mountPinyin(host, q, hooks) {
+    var item = q.item;
+    var accepted = [item.answer].concat(item.accept || []).map(normPinyin);
+    host.innerHTML = qHeader(q) +
+      '<p class="zl-prompt">Write the pinyin of this word, tones included.</p>' +
+      '<div class="zl-q zl-q--sent zl-zh" lang="zh-CN">' + esc(item.zh) + '</div>' +
+      '<p class="zl-prompt">' + esc(item.en || "") + '</p>' +
+      '<div class="zl-row" style="margin-top:10px">' +
+        '<input class="zl-input" id="py-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xuéxí or xue2 xi2" aria-label="Pinyin answer">' +
+        '<button class="zl-btn zl-btn--primary" id="py-check" type="button">Check</button>' +
+      '</div>' +
+      '<p class="zl-hintline">Tone marks (xuéxí) and tone numbers (xue2 xi2) are both accepted.</p>' +
+      '<div id="py-out"></div>';
+    var input = $("#py-in", host), out = $("#py-out", host), done = false;
+    function submit() {
+      if (done) return;
+      var val = normPinyin(input.value);
+      if (!val) { toast("Type the pinyin first."); return; }
+      done = true;
+      var correct = accepted.indexOf(val) >= 0;
+      var extra = '<p class="zl-zh" lang="zh-CN">' + esc(item.zh) + '</p><p><b>' + esc(item.answer) + '</b> — ' + esc(item.en || "") + '</p>';
+      var fb = document.createElement("div");
+      fb.innerHTML = feedbackHTML(correct, item.why || "", extra);
+      out.appendChild(fb.firstChild);
+      input.disabled = true;
+      $("#py-check", host).disabled = true;
+      hooks.onAnswer && hooks.onAnswer(correct);
+      if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+    }
+    $("#py-check", host).addEventListener("click", submit);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+  }
+
+  function mountHanzi(host, q, hooks) {
+    var item = q.item;
+    var accepted = [item.answer].concat(item.accept || []);
+    host.innerHTML = qHeader(q) +
+      '<p class="zl-prompt">Write the character for this word.</p>' +
+      '<div class="zl-q zl-q--sent"><b>' + esc(item.pinyin) + '</b></div>' +
+      '<p class="zl-prompt">' + esc(item.en || "") + '</p>' +
+      '<div class="zl-row" style="margin-top:10px">' +
+        '<input class="zl-input zl-input--zh" id="hz-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入汉字" aria-label="Character answer">' +
+        '<button class="zl-btn zl-btn--primary" id="hz-check" type="button">Check</button>' +
+      '</div>' +
+      '<div class="zl-pad zl-pad--sm"><div class="zl-pad__bg"></div><canvas id="hz-canvas"></canvas><span class="zl-pad__hint">or write it with your finger</span></div>' +
+      '<div class="zl-row"><button class="zl-btn zl-btn--sm" id="hz-clear" type="button">Clear pad</button>' +
+      '<span class="zl__spacer"></span><button class="zl-btn zl-btn--sm" id="hz-show" type="button">Show answer</button></div>' +
+      '<div id="hz-out"></div>';
+    var input = $("#hz-in", host), out = $("#hz-out", host), done = false;
+    var strokes = [];
+    var pad = attachPad($("#hz-canvas", host), strokes);
+    $("#hz-clear", host).addEventListener("click", function () { strokes.length = 0; pad.redraw(); });
+
+    function finish(correct, extra) {
+      if (done) return;
+      done = true;
+      var fb = document.createElement("div");
+      fb.innerHTML = feedbackHTML(correct, item.why || "", extra || "");
+      out.appendChild(fb.firstChild);
+      input.disabled = true;
+      $("#hz-check", host).disabled = true;
+      $("#hz-show", host).disabled = true;
+      hooks.onAnswer && hooks.onAnswer(correct);
+      if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+    }
+
+    function check() {
+      if (done) return;
+      var val = String(input.value || "").replace(/\s+/g, "");
+      if (!val) { toast("Type the character, or use Show answer."); return; }
+      finish(accepted.indexOf(val) >= 0,
+        '<p class="zl-zh" lang="zh-CN">' + esc(item.answer) + '</p><p>' + esc(item.pinyin) + ' — ' + esc(item.en || "") + '</p>');
+    }
+    $("#hz-check", host).addEventListener("click", check);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+    $("#hz-show", host).addEventListener("click", function () {
+      if (done) return;
+      var box = document.createElement("div");
+      box.className = "zl-feedback";
+      box.innerHTML = '<strong>Answer</strong><p class="zl-zh" lang="zh-CN">' + esc(item.answer) + '</p>' +
+        '<p>' + esc(item.pinyin) + ' — ' + esc(item.en || "") + '</p>' +
+        '<div class="zl-row"><button class="zl-btn zl-btn--primary zl-btn--sm" type="button" id="hz-hit">I wrote it correctly</button>' +
+        '<button class="zl-btn zl-btn--sm" type="button" id="hz-miss">I missed it</button></div>';
+      out.appendChild(box);
+      $("#hz-hit", box).addEventListener("click", function () {
+        finish(true); box.remove();
+      });
+      $("#hz-miss", box).addEventListener("click", function () {
+        finish(false); box.remove();
+      });
+    });
+  }
+
   /* ------------------------------------------------------------- error hunting */
+  function practiceIndex(kind) {
+    var pool = kind === "fix" ? D.fixPool : D.buildPool;
+    var scopes = [];
+    pool.forEach(function (it) { if (it.scope && scopes.indexOf(it.scope) < 0) scopes.push(it.scope); });
+    var title = kind === "fix" ? "找错改错 · Find the mistake" : "连词成句 · Build the sentence";
+    var lead = kind === "fix"
+      ? "Every sentence has one wrong word or two words in the wrong order. Pick a lesson band, or run the whole bank."
+      : "Put the chunks in order to build a full sentence. Each one practises a grammar point, and the answer line explains it.";
+    var html = '<p class="zl-eyebrow">' + esc(title) + '</p>' +
+      '<h1>' + (kind === "fix" ? "Find the mistake" : "Build the sentence") + '</h1>' +
+      '<p>' + esc(lead) + '</p><div class="zl-grid">';
+    scopes.forEach(function (sc) {
+      var n = pool.filter(function (it) { return it.scope === sc; }).length;
+      html += '<a class="zl-card zl-card--link" href="#/exam/' + kind + '/' + encodeURIComponent(sc) + '">' +
+        '<h3>' + esc(sc) + '</h3><p>' + n + ' sentences</p>' +
+        '<div class="zl-card__meta"><span class="zl-pill">' + n + ' sentences</span></div></a>';
+    });
+    html += '<a class="zl-card zl-card--link" href="#/exam/' + kind + '/all">' +
+      '<h3>Whole bank</h3><p>All ' + pool.length + ' sentences in one long run.</p>' +
+      '<div class="zl-card__meta"><span class="zl-pill">' + pool.length + ' sentences</span></div></a>';
+    html += '</div><div class="zl-row"><a class="zl-btn" href="#/exam">Menu</a></div>';
+    body.innerHTML = html;
+  }
+
   function startFix(scope) {
-    var pool = D.fixPool.filter(function (it) { return !scope || it.exam === scope || it.scope === scope; });
+    if (!scope) { practiceIndex("fix"); return; }
+    scope = decodeURIComponent(scope);
+    var pool = scope === "all" ? D.fixPool.slice() : D.fixPool.filter(function (it) { return it.scope === scope; });
     if (!pool.length) pool = D.fixPool.slice();
-    S.fix = { queue: pool.map(function (it) { return { kind: "fix", item: it, part: it.exam || "Find the mistake", hint: it.scope || "" }; }), i: 0, right: 0 };
+    S.fix = {
+      queue: pool.map(function (it) { return { kind: "fix", item: it, part: it.exam || "Find the mistake", hint: it.scope || "" }; }),
+      i: 0, right: 0, scope: scope
+    };
     renderFix();
   }
   function renderFix() {
@@ -640,8 +843,15 @@
     });
   }
 
-  function startBuild() {
-    S.build = { queue: D.buildPool.map(function (it) { return { kind: "build", item: it, part: it.exam || "Build the sentence", hint: it.scope || "" }; }), i: 0, right: 0 };
+  function startBuild(scope) {
+    if (!scope) { practiceIndex("build"); return; }
+    scope = decodeURIComponent(scope);
+    var pool = scope === "all" ? D.buildPool.slice() : D.buildPool.filter(function (it) { return it.scope === scope; });
+    if (!pool.length) pool = D.buildPool.slice();
+    S.build = {
+      queue: pool.map(function (it) { return { kind: "build", item: it, part: it.exam || "Build the sentence", hint: (it.scope || "") + (it.focus ? " · " + it.focus : "") }; }),
+      i: 0, right: 0, scope: scope
+    };
     renderBuild();
   }
   function renderBuild() {
@@ -670,7 +880,8 @@
       '<div class="zl-card"><div class="zl-score"><strong>' + s.right + '/' + s.queue.length + '</strong><span>sentences</span></div>' +
       '<p>' + (pct >= 85 ? "Very solid — go on to the mock exams." : pct >= 60 ? "Good base. Run it once more, then take a mock exam." : "Read the explanations again, then repeat the set.") + '</p></div>' +
       '<div class="zl-row">' +
-        '<a class="zl-btn zl-btn--primary" href="#/exam/' + kind + '">Again</a>' +
+        '<a class="zl-btn zl-btn--primary" href="#/exam/' + kind + '/' + encodeURIComponent(s.scope || "all") + '">Again</a>' +
+        '<a class="zl-btn" href="#/exam/' + kind + '">Another band</a>' +
         '<a class="zl-btn" href="#/exam">Menu</a>' +
         '<a class="zl-btn" href="#/exam/tests">Mock exams</a>' +
       '</div>';
@@ -679,15 +890,17 @@
   /* -------------------------------------------------------------------- exams */
   function renderTests() {
     var hist = read(K_EXAM, {});
-    var html = '<p class="zl-eyebrow">模拟考试 · Mock exams</p><h1>8 papers, 20 questions each</h1>' +
-      '<p>Every paper has five parts: grammar, finding the mistake, building sentences, listening and reading. You see the explanation straight after each question.</p>' +
+    var perPaper = D.exams.length ? flattenExam(D.exams[0]).length : 0;
+    var html = '<p class="zl-eyebrow">模拟考试 · Mock exams</p><h1>' + D.exams.length + ' papers, ' + perPaper + ' questions each</h1>' +
+      '<p>Every paper has ten parts: build characters from parts, write the pinyin, write the character from the pinyin, choose the measure word, choose the grammar word, build a sentence, find the mistake, build a sentence with a set pattern, read a story and answer, and listening. You see the explanation straight after each question.</p>' +
       '<div class="zl-grid">';
     D.exams.forEach(function (ex) {
       var h = hist[ex.id];
+      var total = flattenExam(ex).length;
       html += '<a class="zl-card zl-card--link" href="#/exam/test/' + ex.id + '">' +
         '<h3>' + esc(ex.title) + '</h3>' +
         '<p>' + esc(ex.scope) + ' · ' + ex.minutes + ' min</p>' +
-        '<div class="zl-card__meta"><span class="zl-pill">20 questions</span>' +
+        '<div class="zl-card__meta"><span class="zl-pill">' + total + ' questions</span>' +
         (h ? '<span class="zl-pill ' + (h.best >= 85 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>' : "") +
         '</div></a>';
     });
@@ -698,7 +911,7 @@
   function flattenExam(ex) {
     var queue = [];
     ex.sections.forEach(function (sec) {
-      var kind = sec.kind === "mc" ? "mc" : sec.kind === "fix" ? "fix" : sec.kind === "build" ? "build" : sec.kind === "listen" ? "listen" : "read";
+      var kind = sec.kind || "mc";
       sec.items.forEach(function (it) {
         queue.push({ kind: kind, item: it, part: sec.title, hint: sec.hint, passage: sec.passage || null });
       });
@@ -762,6 +975,9 @@
       if (q.kind === "mc" || q.kind === "read") detail = '<div class="zl-zh" lang="zh-CN">' + esc(String(item.zh || "").replace(/___/g, "____")) + '</div>';
       if (q.kind === "listen") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.audio) + '</div>';
       if (q.kind === "fix") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.tokens.join("")) + '</div>';
+      if (q.kind === "radical") detail = '<div class="zl-zh" lang="zh-CN">' + esc((item.parts ? item.parts.join(" + ") + " → " : item.char + " → ") + item.options[item.answer]) + '</div>';
+      if (q.kind === "pinyin") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.zh) + ' — ' + esc(item.answer) + '</div>';
+      if (q.kind === "hanzi") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.answer) + ' <small>' + esc(item.pinyin) + '</small></div>';
       if (q.kind === "build") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.answer) + '</div>';
       return '<div class="zl-mistake">' + detail + '<small>' + esc(item.why || "") + '</small></div>';
     }).join("") || '<p>No mistakes — excellent.</p>';
@@ -850,6 +1066,52 @@
     });
   }
 
+  /* ---------------------------------------------------------------- nav ribbon */
+  /* The host app draws its own menu: a side rail on desktop, a fixed bar on phones.
+     Both get drag-to-scroll here so a long menu can be pulled left and right. */
+  function draggableStrip(el) {
+    if (!el || el.dataset.zlDrag) return;
+    el.dataset.zlDrag = "1";
+    var down = false, moved = false, startX = 0, startLeft = 0;
+    el.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;      /* fingers already scroll natively */
+      down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
+      el.dataset.zlMoved = "";
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) < 6) return;
+      moved = true;
+      el.classList.add("is-dragging");
+      el.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = false;
+      el.classList.remove("is-dragging");
+      if (moved) el.dataset.zlMoved = "1";
+    });
+    el.addEventListener("click", function (e) {
+      if (el.dataset.zlMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dataset.zlMoved = "";
+      }
+    }, true);
+  }
+  function bindNavRibbon() {
+    $$(".main-nav, .mobile-nav").forEach(draggableStrip);
+  }
+  function centerActiveNav() {
+    var nav = $(".mobile-nav");
+    if (!nav || nav.scrollWidth <= nav.clientWidth + 4) return;
+    var a = $("a.is-active", nav);
+    if (!a) return;
+    var target = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    nav.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }
+
   /* ---------------------------------------------------------------------- boot */
   /* The host app routes with history.pushState, which fires no hashchange event,
      so the module watches the hash itself. */
@@ -859,6 +1121,8 @@
   }
   function boot() {
     mount();
+    bindNavRibbon();
+    window.setInterval(bindNavRibbon, 800);
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", poll);
     try {

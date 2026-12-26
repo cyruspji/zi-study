@@ -1,0 +1,3049 @@
+[
+ {
+  "id": "e1",
+  "title": "Mock Exam 1",
+  "scope": "Lessons 1–4",
+  "lessons": [
+   1,
+   4
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我 ___ 学生。",
+      "options": [
+       "是",
+       "很",
+       "在",
+       "吗"
+      ],
+      "answer": 0,
+      "why": "是 links 我 to the noun 学生. 很 would need an adjective, and 在 needs a place."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "你有词典 ___？",
+      "options": [
+       "吗",
+       "呢",
+       "的",
+       "吧"
+      ],
+      "answer": 0,
+      "why": "Add 吗 to a statement to make a yes–no question."
+     },
+     {
+      "q": "Choose the right measure word.",
+      "zh": "我有两 ___ 笔。",
+      "options": [
+       "支",
+       "张",
+       "本",
+       "口"
+      ],
+      "answer": 0,
+      "why": "支 counts long, thin objects such as pens."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我 ___ 有哥哥。",
+      "options": [
+       "没",
+       "不",
+       "是",
+       "在"
+      ],
+      "answer": 0,
+      "why": "The negative of 有 is 没有. 不有 is never used."
+     },
+     {
+      "q": "Choose the best question word.",
+      "zh": "你叫 ___ 名字？",
+      "options": [
+       "什么",
+       "谁",
+       "哪",
+       "几"
+      ],
+      "answer": 0,
+      "why": "叫什么名字 is the fixed way to ask someone’s name."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我们班的学生 ___ 是中国人。",
+      "options": [
+       "都",
+       "也",
+       "很",
+       "不"
+      ],
+      "answer": 0,
+      "why": "都 means “all” and sums up a plural subject such as 我们班的学生."
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "我",
+       "不",
+       "有",
+       "哥哥"
+      ],
+      "wrong": 1,
+      "fixes": [
+       "没",
+       "是",
+       "在"
+      ],
+      "answer": 0,
+      "why": "有 is negated with 没有: 我没有哥哥。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "我",
+       "有",
+       "二",
+       "个",
+       "哥哥"
+      ],
+      "wrong": 2,
+      "fixes": [
+       "两",
+       "几",
+       "多"
+      ],
+      "answer": 0,
+      "why": "Before a measure word use 两, not 二: 我有两个哥哥。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "我",
+       "有",
+       "两",
+       "张",
+       "笔"
+      ],
+      "wrong": 3,
+      "fixes": [
+       "支",
+       "本",
+       "口"
+      ],
+      "answer": 0,
+      "why": "Pens take the measure word 支, so 两支笔。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "我",
+       "妈妈",
+       "在",
+       "中国"
+      ],
+      "answer": "我妈妈在中国。",
+      "pinyin": "Wǒ māma zài Zhōngguó.",
+      "en": "My mum is in China.",
+      "focus": "妈妈",
+      "why": "妈妈 — mum, mother"
+     },
+     {
+      "words": [
+       "我们",
+       "是",
+       "同学"
+      ],
+      "answer": "我们是同学。",
+      "pinyin": "Wǒmen shì tóngxué.",
+      "en": "We are classmates.",
+      "focus": "我们",
+      "why": "我们 — we, us"
+     },
+     {
+      "words": [
+       "我",
+       "买",
+       "了",
+       "两",
+       "本",
+       "书"
+      ],
+      "answer": "我买了两本书。",
+      "pinyin": "Wǒ mǎi le liǎng běn shū.",
+      "en": "I bought two books.",
+      "focus": "两",
+      "why": "两 — two"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "他是谁？",
+      "pinyin": "Tā shì shéi?",
+      "en": "Who is he?",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "My mum is in China.",
+       "I bought two books.",
+       "Who is he?",
+       "We are classmates."
+      ],
+      "answer": 2,
+      "why": "他是谁？ (Tā shì shéi?) — Who is he?"
+     },
+     {
+      "mode": "meaning",
+      "audio": "我朋友是加拿大人。",
+      "pinyin": "Wǒ péngyou shì Jiānádà rén.",
+      "en": "My friend is Canadian.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "My friend is Canadian.",
+       "I bought two books.",
+       "We are classmates.",
+       "My mum is in China."
+      ],
+      "answer": 0,
+      "why": "我朋友是加拿大人。 (Wǒ péngyou shì Jiānádà rén.) — My friend is Canadian."
+     },
+     {
+      "mode": "text",
+      "audio": "这些书全是他的。",
+      "pinyin": "Zhèxiē shū quán shì tā de.",
+      "en": "These books are all his.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "这些书全是他的。"
+      ],
+      "answer": 0,
+      "why": "这些书全是他的。 (Zhèxiē shū quán shì tā de.) — These books are all his."
+     },
+     {
+      "mode": "text",
+      "audio": "我有中国地图。",
+      "pinyin": "Wǒ yǒu Zhōngguó dìtú.",
+      "en": "I have a map of China.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "我有中国地图。"
+      ],
+      "answer": 0,
+      "why": "我有中国地图。 (Wǒ yǒu Zhōngguó dìtú.) — I have a map of China."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "大卫和他的班",
+     "lines": [
+      {
+       "zh": "我叫大卫，是加拿大人。",
+       "en": "My name is David. I am Canadian."
+      },
+      {
+       "zh": "我是学生，我们班有二十个学生。",
+       "en": "I am a student. There are twenty students in our class."
+      },
+      {
+       "zh": "我们班有十个男生，十个女生。",
+       "en": "Our class has ten boys and ten girls."
+      },
+      {
+       "zh": "王老师是我们的汉语老师，她是中国人。",
+       "en": "Teacher Wang is our Chinese teacher. She is Chinese."
+      },
+      {
+       "zh": "这是我的本子，那是我的词典。",
+       "en": "This is my notebook; that is my dictionary."
+      }
+     ],
+     "items": [
+      {
+       "q": "大卫是哪国人？",
+       "options": [
+        "加拿大人",
+        "中国人",
+        "法国人",
+        "日本人"
+       ],
+       "answer": 0,
+       "why": "第一句：我叫大卫，是加拿大人。"
+      },
+      {
+       "q": "他们班有多少个学生？",
+       "options": [
+        "二十个",
+        "十个",
+        "十二个",
+        "三十个"
+       ],
+       "answer": 0,
+       "why": "第二句：我们班有二十个学生。"
+      },
+      {
+       "q": "王老师是哪国人？",
+       "options": [
+        "中国人",
+        "加拿大人",
+        "法国人",
+        "美国人"
+       ],
+       "answer": 0,
+       "why": "第四句：她是中国人。"
+      },
+      {
+       "q": "那本词典是谁的？",
+       "options": [
+        "大卫的",
+        "王老师的",
+        "男生的",
+        "女生的"
+       ],
+       "answer": 0,
+       "why": "最后一句：那是我的词典。说话人就是大卫。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "大卫是哪国人？",
+      "options": [
+       "加拿大人",
+       "中国人",
+       "法国人",
+       "日本人"
+      ],
+      "answer": 0,
+      "why": "第一句：我叫大卫，是加拿大人。"
+     },
+     {
+      "q": "他们班有多少个学生？",
+      "options": [
+       "二十个",
+       "十个",
+       "十二个",
+       "三十个"
+      ],
+      "answer": 0,
+      "why": "第二句：我们班有二十个学生。"
+     },
+     {
+      "q": "王老师是哪国人？",
+      "options": [
+       "中国人",
+       "加拿大人",
+       "法国人",
+       "美国人"
+      ],
+      "answer": 0,
+      "why": "第四句：她是中国人。"
+     },
+     {
+      "q": "那本词典是谁的？",
+      "options": [
+       "大卫的",
+       "王老师的",
+       "男生的",
+       "女生的"
+      ],
+      "answer": 0,
+      "why": "最后一句：那是我的词典。说话人就是大卫。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "title": "Mock Exam 2",
+  "scope": "Lessons 5–7",
+  "lessons": [
+   5,
+   7
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "今天 ___ 我的生日。",
+      "options": [
+       "是",
+       "有",
+       "在",
+       "都"
+      ],
+      "answer": 0,
+      "why": "Use 是 to identify a date or an event: 今天是我的生日。"
+     },
+     {
+      "q": "Choose the best question word.",
+      "zh": "现在 ___ 点？",
+      "options": [
+       "几",
+       "多少",
+       "什么",
+       "哪"
+      ],
+      "answer": 0,
+      "why": "Ask the time with 几点. 多少 is not used with 点."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我们上午八点 ___ 课。",
+      "options": [
+       "上",
+       "下",
+       "有",
+       "去"
+      ],
+      "answer": 0,
+      "why": "上课 means “to have class”; 下课 means class is over."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "___ 你生日快乐！",
+      "options": [
+       "祝",
+       "送",
+       "请",
+       "谢"
+      ],
+      "answer": 0,
+      "why": "祝 introduces a wish: 祝你生日快乐！"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我 ___ 他一本书。",
+      "options": [
+       "送",
+       "祝",
+       "请",
+       "用"
+      ],
+      "answer": 0,
+      "why": "送 means “to give (a gift)”: 我送他一本书。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "书店 ___ 银行前边。",
+      "options": [
+       "在",
+       "是",
+       "有",
+       "去"
+      ],
+      "answer": 0,
+      "why": "在 states a location: 书店在银行前边。"
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "swap",
+      "tokens": [
+       "现在",
+       "十",
+       "半",
+       "点"
+      ],
+      "pair": [
+       2,
+       3
+      ],
+      "why": "半 comes after 点: 现在十点半。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "我",
+       "明天",
+       "学校",
+       "去"
+      ],
+      "pair": [
+       2,
+       3
+      ],
+      "why": "The verb 去 comes before the place: 我明天去学校。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "今天",
+       "是",
+       "五月",
+       "三",
+       "天"
+      ],
+      "wrong": 4,
+      "fixes": [
+       "号",
+       "月",
+       "星期"
+      ],
+      "answer": 0,
+      "why": "Dates use 号 (or 日): 五月三号。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "十二月",
+       "很",
+       "冷"
+      ],
+      "answer": "十二月很冷。",
+      "pinyin": "Shí'èryuè hěn lěng.",
+      "en": "December is very cold.",
+      "focus": "十二月",
+      "why": "十二月 — December"
+     },
+     {
+      "words": [
+       "现在",
+       "几",
+       "点"
+      ],
+      "answer": "现在几点？",
+      "pinyin": "Xiànzài jǐ diǎn?",
+      "en": "What time is it now?",
+      "focus": "点",
+      "why": "点 — o'clock; a little; dot"
+     },
+     {
+      "words": [
+       "星期一",
+       "我",
+       "回",
+       "学校"
+      ],
+      "answer": "星期一我回学校。",
+      "pinyin": "Xīngqīyī wǒ huí xuéxiào.",
+      "en": "I go back to school on Monday.",
+      "focus": "星期一",
+      "why": "星期一 — Monday"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "昨天我去了超市。",
+      "pinyin": "Zuótiān wǒ qù le chāoshì.",
+      "en": "Yesterday I went to the supermarket.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "I go back to school on Monday.",
+       "Yesterday I went to the supermarket.",
+       "December is very cold.",
+       "What time is it now?"
+      ],
+      "answer": 1,
+      "why": "昨天我去了超市。 (Zuótiān wǒ qù le chāoshì.) — Yesterday I went to the supermarket."
+     },
+     {
+      "mode": "meaning",
+      "audio": "你什么时候来？",
+      "pinyin": "Nǐ shénme shíhou lái?",
+      "en": "When are you coming?",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "What time is it now?",
+       "December is very cold.",
+       "I go back to school on Monday.",
+       "When are you coming?"
+      ],
+      "answer": 3,
+      "why": "你什么时候来？ (Nǐ shénme shíhou lái?) — When are you coming?"
+     },
+     {
+      "mode": "text",
+      "audio": "星期五我们看电影。",
+      "pinyin": "Xīngqīwǔ wǒmen kàn diànyǐng.",
+      "en": "We watch a film on Friday.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "星期五我们看电影。"
+      ],
+      "answer": 0,
+      "why": "星期五我们看电影。 (Xīngqīwǔ wǒmen kàn diànyǐng.) — We watch a film on Friday."
+     },
+     {
+      "mode": "text",
+      "audio": "这是给你的礼物。",
+      "pinyin": "Zhè shì gěi nǐ de lǐwù.",
+      "en": "This is a gift for you.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "这是给你的礼物。"
+      ],
+      "answer": 0,
+      "why": "这是给你的礼物。 (Zhè shì gěi nǐ de lǐwù.) — This is a gift for you."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "我的生日",
+     "lines": [
+      {
+       "zh": "今天是我生日。",
+       "en": "Today is my birthday."
+      },
+      {
+       "zh": "早上七点我起床，上午八点上课。",
+       "en": "I get up at seven, and at eight in the morning I have class."
+      },
+      {
+       "zh": "下午我去学校北边的书店。",
+       "en": "In the afternoon I go to the bookshop north of the school."
+      },
+      {
+       "zh": "书店在银行前边。我的词典在那儿，那是我的生日礼物。",
+       "en": "The bookshop is in front of the bank. My dictionary is there — that is my birthday present."
+      },
+      {
+       "zh": "晚上妈妈送我一本书，我很高兴。",
+       "en": "In the evening Mum gives me a book. I am very happy."
+      }
+     ],
+     "items": [
+      {
+       "q": "他几点起床？",
+       "options": [
+        "七点",
+        "八点",
+        "两点",
+        "十点"
+       ],
+       "answer": 0,
+       "why": "第二句：早上七点我起床。"
+      },
+      {
+       "q": "书店在哪儿？",
+       "options": [
+        "银行前边",
+        "学校里边",
+        "银行后边",
+        "他家前边"
+       ],
+       "answer": 0,
+       "why": "第四句：书店在银行前边。"
+      },
+      {
+       "q": "词典是谁的？",
+       "options": [
+        "他的",
+        "妈妈的",
+        "老师的",
+        "朋友的"
+       ],
+       "answer": 0,
+       "why": "第四句：我的词典在那儿 — 说话人自己的。"
+      },
+      {
+       "q": "谁送他一本书？",
+       "options": [
+        "妈妈",
+        "爸爸",
+        "老师",
+        "哥哥"
+       ],
+       "answer": 0,
+       "why": "最后一句：晚上妈妈送我一本书。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "他几点起床？",
+      "options": [
+       "七点",
+       "八点",
+       "两点",
+       "十点"
+      ],
+      "answer": 0,
+      "why": "第二句：早上七点我起床。"
+     },
+     {
+      "q": "书店在哪儿？",
+      "options": [
+       "银行前边",
+       "学校里边",
+       "银行后边",
+       "他家前边"
+      ],
+      "answer": 0,
+      "why": "第四句：书店在银行前边。"
+     },
+     {
+      "q": "词典是谁的？",
+      "options": [
+       "他的",
+       "妈妈的",
+       "老师的",
+       "朋友的"
+      ],
+      "answer": 0,
+      "why": "第四句：我的词典在那儿 — 说话人自己的。"
+     },
+     {
+      "q": "谁送他一本书？",
+      "options": [
+       "妈妈",
+       "爸爸",
+       "老师",
+       "哥哥"
+      ],
+      "answer": 0,
+      "why": "最后一句：晚上妈妈送我一本书。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "title": "Mock Exam 3",
+  "scope": "Lessons 8–11",
+  "lessons": [
+   8,
+   11
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the right measure word.",
+      "zh": "桌上有三 ___ 椅子。",
+      "options": [
+       "把",
+       "张",
+       "支",
+       "件"
+      ],
+      "answer": 0,
+      "why": "Chairs take 把: 三把椅子."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "你喝茶 ___ 喝咖啡？",
+      "options": [
+       "还是",
+       "或者",
+       "吧",
+       "吗"
+      ],
+      "answer": 0,
+      "why": "In a question use 还是 for “or”; 或者 is for statements."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "一共多少 ___ ？",
+      "options": [
+       "钱",
+       "人",
+       "天",
+       "个"
+      ],
+      "answer": 0,
+      "why": "一共多少钱？ is the standard way to ask the total price."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这 ___ 茶很好。",
+      "options": [
+       "种",
+       "个",
+       "杯",
+       "位"
+      ],
+      "answer": 0,
+      "why": "种 means “kind”: 这种茶 = this kind of tea."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "明天去，___ ？",
+      "options": [
+       "怎么样",
+       "什么",
+       "怎么",
+       "哪儿"
+      ],
+      "answer": 0,
+      "why": "怎么样 asks for an opinion or a suggestion."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这个太贵 ___ 。",
+      "options": [
+       "了",
+       "的",
+       "吗",
+       "呢"
+      ],
+      "answer": 0,
+      "why": "The pattern is 太 + adjective + 了: 太贵了。"
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "你",
+       "喝",
+       "茶",
+       "或者",
+       "喝",
+       "咖啡"
+      ],
+      "wrong": 3,
+      "fixes": [
+       "还是",
+       "吧",
+       "吗"
+      ],
+      "answer": 0,
+      "why": "In a question, use 还是: 你喝茶还是喝咖啡？"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "房间",
+       "里",
+       "有",
+       "三",
+       "个",
+       "椅子"
+      ],
+      "wrong": 4,
+      "fixes": [
+       "把",
+       "张",
+       "件"
+      ],
+      "answer": 0,
+      "why": "椅子 takes 把: 三把椅子。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "我",
+       "去",
+       "昨天",
+       "超市",
+       "买",
+       "苹果"
+      ],
+      "pair": [
+       1,
+       2
+      ],
+      "why": "The time word comes before the verb: 我昨天去超市买苹果。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "我",
+       "买",
+       "了",
+       "两",
+       "斤",
+       "苹果"
+      ],
+      "answer": "我买了两斤苹果。",
+      "pinyin": "Wǒ mǎi le liǎng jīn píngguǒ.",
+      "en": "I bought two jin of apples.",
+      "focus": "斤",
+      "why": "斤 — jin (half a kilogram)"
+     },
+     {
+      "words": [
+       "一共",
+       "多少",
+       "钱"
+      ],
+      "answer": "一共多少钱？",
+      "pinyin": "Yígòng duōshao qián?",
+      "en": "How much is it altogether?",
+      "focus": "一共",
+      "why": "一共 — altogether, in total"
+     },
+     {
+      "words": [
+       "你",
+       "身体",
+       "好",
+       "吗"
+      ],
+      "answer": "你身体好吗？",
+      "pinyin": "Nǐ shēntǐ hǎo ma?",
+      "en": "How is your health?",
+      "focus": "身体",
+      "why": "身体 — body, health"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "请喝茶。",
+      "pinyin": "Qǐng hē chá.",
+      "en": "Please have some tea.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "How is your health?",
+       "I bought two jin of apples.",
+       "How much is it altogether?",
+       "Please have some tea."
+      ],
+      "answer": 3,
+      "why": "请喝茶。 (Qǐng hē chá.) — Please have some tea."
+     },
+     {
+      "mode": "meaning",
+      "audio": "里边有人吗？",
+      "pinyin": "Lǐbian yǒu rén ma?",
+      "en": "Is there anyone inside?",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "How much is it altogether?",
+       "How is your health?",
+       "I bought two jin of apples.",
+       "Is there anyone inside?"
+      ],
+      "answer": 3,
+      "why": "里边有人吗？ (Lǐbian yǒu rén ma?) — Is there anyone inside?"
+     },
+     {
+      "mode": "text",
+      "audio": "你明天有空儿吗？",
+      "pinyin": "Nǐ míngtiān yǒu kòngr ma?",
+      "en": "Are you free tomorrow?",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "你明天有空儿吗？"
+      ],
+      "answer": 0,
+      "why": "你明天有空儿吗？ (Nǐ míngtiān yǒu kòngr ma?) — Are you free tomorrow?"
+     },
+     {
+      "mode": "text",
+      "audio": "外边很冷。",
+      "pinyin": "Wàibian hěn lěng.",
+      "en": "It is very cold outside.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "外边很冷。"
+      ],
+      "answer": 0,
+      "why": "外边很冷。 (Wàibian hěn lěng.) — It is very cold outside."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "我的房间",
+     "lines": [
+      {
+       "zh": "我的房间不大。",
+       "en": "My room is not big."
+      },
+      {
+       "zh": "里边有一张桌子、两把椅子和一个书架。",
+       "en": "Inside there is a desk, two chairs and a bookcase."
+      },
+      {
+       "zh": "桌子上边有一个本子，旁边是我的笔。",
+       "en": "On the desk there is a notebook; beside it is my pen."
+      },
+      {
+       "zh": "我的床在桌子后边。",
+       "en": "My bed is behind the desk."
+      },
+      {
+       "zh": "今天下午我去超市。超市在学校西边。",
+       "en": "This afternoon I go to the supermarket. The supermarket is west of the school."
+      },
+      {
+       "zh": "我买了两斤苹果和一点儿面包。",
+       "en": "I bought two jin of apples and a little bread."
+      }
+     ],
+     "items": [
+      {
+       "q": "他的房间大吗？",
+       "options": [
+        "不大",
+        "很大",
+        "太小了",
+        "不错"
+       ],
+       "answer": 0,
+       "why": "第一句：我的房间不大。"
+      },
+      {
+       "q": "桌子上边有什么？",
+       "options": [
+        "一个本子",
+        "两把椅子",
+        "一个书架",
+        "一本书"
+       ],
+       "answer": 0,
+       "why": "第三句：桌子上边有一个本子。"
+      },
+      {
+       "q": "超市在哪儿？",
+       "options": [
+        "学校西边",
+        "学校北边",
+        "银行前边",
+        "他家后边"
+       ],
+       "answer": 0,
+       "why": "第五句：超市在学校西边。"
+      },
+      {
+       "q": "他买了几斤苹果？",
+       "options": [
+        "两斤",
+        "一斤",
+        "三斤",
+        "五斤"
+       ],
+       "answer": 0,
+       "why": "最后一句：我买了两斤苹果。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "他的房间大吗？",
+      "options": [
+       "不大",
+       "很大",
+       "太小了",
+       "不错"
+      ],
+      "answer": 0,
+      "why": "第一句：我的房间不大。"
+     },
+     {
+      "q": "桌子上边有什么？",
+      "options": [
+       "一个本子",
+       "两把椅子",
+       "一个书架",
+       "一本书"
+      ],
+      "answer": 0,
+      "why": "第三句：桌子上边有一个本子。"
+     },
+     {
+      "q": "超市在哪儿？",
+      "options": [
+       "学校西边",
+       "学校北边",
+       "银行前边",
+       "他家后边"
+      ],
+      "answer": 0,
+      "why": "第五句：超市在学校西边。"
+     },
+     {
+      "q": "他买了几斤苹果？",
+      "options": [
+       "两斤",
+       "一斤",
+       "三斤",
+       "五斤"
+      ],
+      "answer": 0,
+      "why": "最后一句：我买了两斤苹果。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e4",
+  "title": "Mock Exam 4",
+  "scope": "Lessons 12–15",
+  "lessons": [
+   12,
+   15
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "___ 我家到学校很近。",
+      "options": [
+       "从",
+       "在",
+       "往",
+       "比"
+      ],
+      "answer": 0,
+      "why": "Use 从……到…… for a route or a distance: 从我家到学校。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "___ 天我都坐公共汽车。",
+      "options": [
+       "每",
+       "个",
+       "这",
+       "那"
+      ],
+      "answer": 0,
+      "why": "每天 means “every day”."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "从我家 ___ 学校很近。",
+      "options": [
+       "到",
+       "去",
+       "在",
+       "从"
+      ],
+      "answer": 0,
+      "why": "从……到…… is a fixed pair: 从我家到学校。"
+     },
+     {
+      "q": "Choose the right measure word.",
+      "zh": "学校前边有很多 ___ 车。",
+      "options": [
+       "辆",
+       "个",
+       "张",
+       "支"
+      ],
+      "answer": 0,
+      "why": "Vehicles take 辆: 很多辆车。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "请问，___ 去银行？",
+      "options": [
+       "怎么",
+       "什么",
+       "哪",
+       "谁"
+      ],
+      "answer": 0,
+      "why": "怎么 + verb asks how to do something: 怎么去银行？"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我 ___ 一次来中国。",
+      "options": [
+       "第",
+       "一",
+       "这",
+       "个"
+      ],
+      "answer": 0,
+      "why": "第一次 means “the first time”. The ordinal prefix is 第."
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "我们",
+       "明天",
+       "有",
+       "两",
+       "个",
+       "课"
+      ],
+      "wrong": 4,
+      "fixes": [
+       "节",
+       "本",
+       "张"
+      ],
+      "answer": 0,
+      "why": "Class periods take 节: 两节课。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "我",
+       "找",
+       "了",
+       "同学",
+       "一本",
+       "词典"
+      ],
+      "wrong": 1,
+      "fixes": [
+       "借",
+       "还",
+       "送"
+      ],
+      "answer": 0,
+      "why": "借 means “to borrow”: 我借了同学一本词典。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "我们",
+       "一起",
+       "下午",
+       "去",
+       "图书馆"
+      ],
+      "pair": [
+       1,
+       2
+      ],
+      "why": "Time words come before the rest of the verb phrase: 我们下午一起去图书馆。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "今天",
+       "我们",
+       "有",
+       "事"
+      ],
+      "answer": "今天我们有事。",
+      "pinyin": "Jīntiān wǒmen yǒu shì.",
+      "en": "We have something on today.",
+      "focus": "事",
+      "why": "事 — matter, thing, affair"
+     },
+     {
+      "words": [
+       "车",
+       "上",
+       "很",
+       "挤"
+      ],
+      "answer": "车上很挤。",
+      "pinyin": "Chē shàng hěn jǐ.",
+      "en": "The bus is very crowded.",
+      "focus": "挤",
+      "why": "挤 — crowded"
+     },
+     {
+      "words": [
+       "我",
+       "每",
+       "天",
+       "都",
+       "喝",
+       "茶"
+      ],
+      "answer": "我每天都喝茶。",
+      "pinyin": "Wǒ měitiān dōu hē chá.",
+      "en": "I drink tea every day.",
+      "focus": "每",
+      "why": "每 — every, each"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "他们在大聊天儿。",
+      "pinyin": "Tāmen zài dà liáo tiānr.",
+      "en": "They are having a good chat.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "I drink tea every day.",
+       "They are having a good chat.",
+       "We have something on today.",
+       "The bus is very crowded."
+      ],
+      "answer": 1,
+      "why": "他们在大聊天儿。 (Tāmen zài dà liáo tiānr.) — They are having a good chat."
+     },
+     {
+      "mode": "meaning",
+      "audio": "我在大学学汉语。",
+      "pinyin": "Wǒ zài dàxué xué Hànyǔ.",
+      "en": "I study Chinese at university.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "The bus is very crowded.",
+       "We have something on today.",
+       "I drink tea every day.",
+       "I study Chinese at university."
+      ],
+      "answer": 3,
+      "why": "我在大学学汉语。 (Wǒ zài dàxué xué Hànyǔ.) — I study Chinese at university."
+     },
+     {
+      "mode": "text",
+      "audio": "我要去医院。",
+      "pinyin": "Wǒ yào qù yīyuàn.",
+      "en": "I must go to the hospital.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "我要去医院。"
+      ],
+      "answer": 0,
+      "why": "我要去医院。 (Wǒ yào qù yīyuàn.) — I must go to the hospital."
+     },
+     {
+      "mode": "text",
+      "audio": "我坐公共汽车回家。",
+      "pinyin": "Wǒ zuò gōnggòng qìchē huí jiā.",
+      "en": "I go home by bus.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "我坐公共汽车回家。"
+      ],
+      "answer": 0,
+      "why": "我坐公共汽车回家。 (Wǒ zuò gōnggòng qìchē huí jiā.) — I go home by bus."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "我的一天",
+     "lines": [
+      {
+       "zh": "我家在学校西边，从我家到学校不远。",
+       "en": "My home is west of the school. It is not far from home to school."
+      },
+      {
+       "zh": "我每天坐公共汽车去学校。",
+       "en": "Every day I take the bus to school."
+      },
+      {
+       "zh": "有时候车上很挤，我就走路。",
+       "en": "Sometimes the bus is crowded, so I walk."
+      },
+      {
+       "zh": "上午我有两节课，下午我去图书馆复习。",
+       "en": "In the morning I have two classes; in the afternoon I go to the library to review."
+      },
+      {
+       "zh": "下个星期我们有考试，这几天我很忙。",
+       "en": "Next week we have an exam, so I am busy these days."
+      }
+     ],
+     "items": [
+      {
+       "q": "他家在哪儿？",
+       "options": [
+        "学校西边",
+        "学校北边",
+        "学校里边",
+        "银行旁边"
+       ],
+       "answer": 0,
+       "why": "第一句：我家在学校西边。"
+      },
+      {
+       "q": "他每天怎么去学校？",
+       "options": [
+        "坐公共汽车",
+        "走路",
+        "坐出租车",
+        "骑自行车"
+       ],
+       "answer": 0,
+       "why": "第二句：我每天坐公共汽车去学校。"
+      },
+      {
+       "q": "下午他去哪儿？",
+       "options": [
+        "图书馆",
+        "超市",
+        "操场",
+        "银行"
+       ],
+       "answer": 0,
+       "why": "第四句：下午我去图书馆复习。"
+      },
+      {
+       "q": "这几天他为什么很忙？",
+       "options": [
+        "因为有考试",
+        "因为要去旅行",
+        "因为要买东西",
+        "因为病了"
+       ],
+       "answer": 0,
+       "why": "最后一句：下个星期我们有考试，这几天我很忙。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "他家在哪儿？",
+      "options": [
+       "学校西边",
+       "学校北边",
+       "学校里边",
+       "银行旁边"
+      ],
+      "answer": 0,
+      "why": "第一句：我家在学校西边。"
+     },
+     {
+      "q": "他每天怎么去学校？",
+      "options": [
+       "坐公共汽车",
+       "走路",
+       "坐出租车",
+       "骑自行车"
+      ],
+      "answer": 0,
+      "why": "第二句：我每天坐公共汽车去学校。"
+     },
+     {
+      "q": "下午他去哪儿？",
+      "options": [
+       "图书馆",
+       "超市",
+       "操场",
+       "银行"
+      ],
+      "answer": 0,
+      "why": "第四句：下午我去图书馆复习。"
+     },
+     {
+      "q": "这几天他为什么很忙？",
+      "options": [
+       "因为有考试",
+       "因为要去旅行",
+       "因为要买东西",
+       "因为病了"
+      ],
+      "answer": 0,
+      "why": "最后一句：下个星期我们有考试，这几天我很忙。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e5",
+  "title": "Mock Exam 5",
+  "scope": "Lessons 16–19",
+  "lessons": [
+   16,
+   19
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "___ 学生喜欢打篮球，有的学生喜欢踢足球。",
+      "options": [
+       "有的",
+       "这个",
+       "哪个",
+       "这些"
+      ],
+      "answer": 0,
+      "why": "有的……有的…… means “some… others….”"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这个房子挺大 ___ 。",
+      "options": [
+       "的",
+       "了",
+       "吗",
+       "呢"
+      ],
+      "answer": 0,
+      "why": "The pattern is 挺 + adjective + 的: 挺大的。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我家 ___ 学校很近。",
+      "options": [
+       "离",
+       "从",
+       "到",
+       "在"
+      ],
+      "answer": 0,
+      "why": "A 离 B 很近 states the distance between two places."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "___ 前走，就到了。",
+      "options": [
+       "往",
+       "在",
+       "从",
+       "到"
+      ],
+      "answer": 0,
+      "why": "往 + direction + verb: 往前走 = walk straight ahead."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "你 ___ 这个房子怎么样？",
+      "options": [
+       "觉得",
+       "知道",
+       "想",
+       "看"
+      ],
+      "answer": 0,
+      "why": "觉得 gives an opinion: 你觉得……怎么样？"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "明天你 ___ 来吗？",
+      "options": [
+       "能",
+       "会",
+       "要",
+       "想"
+      ],
+      "answer": 0,
+      "why": "能 asks about possibility or ability on a particular occasion; 会 is for learned skills."
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "我",
+       "觉得",
+       "这个",
+       "房子",
+       "挺",
+       "好",
+       "了"
+      ],
+      "wrong": 6,
+      "fixes": [
+       "的",
+       "吗",
+       "呢"
+      ],
+      "answer": 0,
+      "why": "The 挺……的 pattern ends in 的: 挺好的。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "我",
+       "觉得",
+       "房子",
+       "这个",
+       "不错"
+      ],
+      "pair": [
+       2,
+       3
+      ],
+      "why": "A modifier comes before the noun: 这个房子。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "书架",
+       "上",
+       "有",
+       "三",
+       "个",
+       "书"
+      ],
+      "wrong": 4,
+      "fixes": [
+       "本",
+       "支",
+       "件"
+      ],
+      "answer": 0,
+      "why": "Books take 本: 三本书。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "他",
+       "一直",
+       "很",
+       "忙"
+      ],
+      "answer": "他一直很忙。",
+      "pinyin": "Tā yìzhí hěn máng.",
+      "en": "He has been busy all along.",
+      "focus": "一直",
+      "why": "一直 — always, continuously, straight"
+     },
+     {
+      "words": [
+       "加油",
+       "你",
+       "能",
+       "行"
+      ],
+      "answer": "加油！你能行！",
+      "pinyin": "Jiā yóu! Nǐ néng xíng!",
+      "en": "Come on! You can do it!",
+      "focus": "加油",
+      "why": "加油 — to refuel; come on!, cheer up"
+     },
+     {
+      "words": [
+       "请",
+       "过",
+       "马路"
+      ],
+      "answer": "请过马路。",
+      "pinyin": "Qǐng guò mǎlù.",
+      "en": "Please cross the road.",
+      "focus": "过",
+      "why": "过 — to pass, to cross; to spend (time)"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "我会游泳。",
+      "pinyin": "Wǒ huì yóuyǒng.",
+      "en": "I can swim.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "Please cross the road.",
+       "Come on! You can do it!",
+       "He has been busy all along.",
+       "I can swim."
+      ],
+      "answer": 3,
+      "why": "我会游泳。 (Wǒ huì yóuyǒng.) — I can swim."
+     },
+     {
+      "mode": "meaning",
+      "audio": "我踢足球。",
+      "pinyin": "Wǒ tī zúqiú.",
+      "en": "I play football.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "Come on! You can do it!",
+       "Please cross the road.",
+       "I play football.",
+       "He has been busy all along."
+      ],
+      "answer": 2,
+      "why": "我踢足球。 (Wǒ tī zúqiú.) — I play football."
+     },
+     {
+      "mode": "text",
+      "audio": "他跑得很快。",
+      "pinyin": "Tā pǎo de hěn kuài.",
+      "en": "He runs very fast.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "他跑得很快。"
+      ],
+      "answer": 0,
+      "why": "他跑得很快。 (Tā pǎo de hěn kuài.) — He runs very fast."
+     },
+     {
+      "mode": "text",
+      "audio": "浴室在卫生间旁边。",
+      "pinyin": "Yùshì zài wèishēngjiān pángbiān.",
+      "en": "The shower room is next to the toilet.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "浴室在卫生间旁边。"
+      ],
+      "answer": 0,
+      "why": "浴室在卫生间旁边。 (Yùshì zài wèishēngjiān pángbiān.) — The shower room is next to the toilet."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "星期六",
+     "lines": [
+      {
+       "zh": "明天有足球比赛，我和同学都去操场。",
+       "en": "There is a football match tomorrow, and my classmates and I all go to the playground."
+      },
+      {
+       "zh": "我的同学很喜欢运动，他常常在操场跑步。",
+       "en": "My classmate likes sport a lot. He often runs on the playground."
+      },
+      {
+       "zh": "我不喜欢足球，我喜欢打乒乓球。",
+       "en": "I don’t like football. I like playing table tennis."
+      },
+      {
+       "zh": "下午我去体育馆游泳，然后回宿舍做作业。",
+       "en": "In the afternoon I go swimming at the gym, then go back to the dorm to do homework."
+      },
+      {
+       "zh": "我的房间不大，里边只有一张桌子、一把椅子和一个书架。",
+       "en": "My room is not big. Inside there is only a desk, a chair and a bookcase."
+      },
+      {
+       "zh": "我可以在房间上网，也可以自己做饭。",
+       "en": "I can go online in my room, and I can also cook for myself."
+      }
+     ],
+     "items": [
+      {
+       "q": "明天有什么比赛？",
+       "options": [
+        "足球比赛",
+        "篮球比赛",
+        "乒乓球比赛",
+        "游泳比赛"
+       ],
+       "answer": 0,
+       "why": "第一句：明天有足球比赛。"
+      },
+      {
+       "q": "他的同学喜欢什么？",
+       "options": [
+        "跑步",
+        "游泳",
+        "下棋",
+        "画画儿"
+       ],
+       "answer": 0,
+       "why": "第二句：他常常在操场跑步。"
+      },
+      {
+       "q": "他下午去哪儿游泳？",
+       "options": [
+        "体育馆",
+        "操场",
+        "公园",
+        "学校前边"
+       ],
+       "answer": 0,
+       "why": "第四句：下午我去体育馆游泳。"
+      },
+      {
+       "q": "他在房间可以做什么？",
+       "options": [
+        "上网和做饭",
+        "打篮球",
+        "下象棋",
+        "看电视"
+       ],
+       "answer": 0,
+       "why": "最后一句：可以在房间上网，也可以自己做饭。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "明天有什么比赛？",
+      "options": [
+       "足球比赛",
+       "篮球比赛",
+       "乒乓球比赛",
+       "游泳比赛"
+      ],
+      "answer": 0,
+      "why": "第一句：明天有足球比赛。"
+     },
+     {
+      "q": "他的同学喜欢什么？",
+      "options": [
+       "跑步",
+       "游泳",
+       "下棋",
+       "画画儿"
+      ],
+      "answer": 0,
+      "why": "第二句：他常常在操场跑步。"
+     },
+     {
+      "q": "他下午去哪儿游泳？",
+      "options": [
+       "体育馆",
+       "操场",
+       "公园",
+       "学校前边"
+      ],
+      "answer": 0,
+      "why": "第四句：下午我去体育馆游泳。"
+     },
+     {
+      "q": "他在房间可以做什么？",
+      "options": [
+       "上网和做饭",
+       "打篮球",
+       "下象棋",
+       "看电视"
+      ],
+      "answer": 0,
+      "why": "最后一句：可以在房间上网，也可以自己做饭。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e6",
+  "title": "Mock Exam 6",
+  "scope": "Lessons 20–23",
+  "lessons": [
+   20,
+   23
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "妈妈 ___ 我早点儿回家。",
+      "options": [
+       "让",
+       "给",
+       "对",
+       "跟"
+      ],
+      "answer": 0,
+      "why": "让 + person + verb means “to have someone do something”."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "你 ___ 我的手机号码吗？",
+      "options": [
+       "知道",
+       "认识",
+       "明白",
+       "会"
+      ],
+      "answer": 0,
+      "why": "知道 is used for facts such as a number or a name."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "他会 ___ 太极拳。",
+      "options": [
+       "打",
+       "做",
+       "玩",
+       "踢"
+      ],
+      "answer": 0,
+      "why": "打 is the verb for 太极拳, 篮球 and 电话."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我的爱好是 ___ 象棋。",
+      "options": [
+       "下",
+       "打",
+       "玩",
+       "踢"
+      ],
+      "answer": 0,
+      "why": "下棋 means “to play a board game”."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我 ___ 喜欢打篮球。",
+      "options": [
+       "最",
+       "更",
+       "很",
+       "太"
+      ],
+      "answer": 0,
+      "why": "最 marks the superlative: 最喜欢 = like best."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这件衣服 ___ 肥。",
+      "options": [
+       "有点儿",
+       "一点儿",
+       "一共",
+       "一起"
+      ],
+      "answer": 0,
+      "why": "有点儿 comes before an adjective and means “a little (too…)”; 一点儿 comes after it."
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "我",
+       "要",
+       "买",
+       "两",
+       "个",
+       "衣服"
+      ],
+      "wrong": 4,
+      "fixes": [
+       "件",
+       "张",
+       "支"
+      ],
+      "answer": 0,
+      "why": "Clothing takes 件: 两件衣服。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "我",
+       "喜欢",
+       "最",
+       "打",
+       "篮球"
+      ],
+      "pair": [
+       1,
+       2
+      ],
+      "why": "最 comes before the verb it modifies: 我最喜欢打篮球。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "这",
+       "件",
+       "衣服",
+       "肥",
+       "有点儿"
+      ],
+      "pair": [
+       3,
+       4
+      ],
+      "why": "有点儿 comes before the adjective: 这件衣服有点儿肥。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "我",
+       "下棋",
+       "下",
+       "得",
+       "很",
+       "好"
+      ],
+      "answer": "我下棋下得很好。",
+      "pinyin": "Wǒ xià qí xià de hěn hǎo.",
+      "en": "I play chess very well.",
+      "focus": "棋",
+      "why": "棋 — chess, board game"
+     },
+     {
+      "words": [
+       "他",
+       "年纪",
+       "不",
+       "大"
+      ],
+      "answer": "他年纪不大。",
+      "pinyin": "Tā niánjì bú dà.",
+      "en": "He is not old.",
+      "focus": "年纪",
+      "why": "年纪 — age"
+     },
+     {
+      "words": [
+       "你",
+       "的",
+       "体温",
+       "是",
+       "多少"
+      ],
+      "answer": "你的体温是多少？",
+      "pinyin": "Nǐ de tǐwēn shì duōshao?",
+      "en": "What is your body temperature?",
+      "focus": "体温",
+      "why": "体温 — body temperature"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "他最高。",
+      "pinyin": "Tā zuì gāo.",
+      "en": "He is the tallest.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "What is your body temperature?",
+       "I play chess very well.",
+       "He is the tallest.",
+       "He is not old."
+      ],
+      "answer": 2,
+      "why": "他最高。 (Tā zuì gāo.) — He is the tallest."
+     },
+     {
+      "mode": "meaning",
+      "audio": "她很瘦。",
+      "pinyin": "Tā hěn shòu.",
+      "en": "She is very thin.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "He is not old.",
+       "She is very thin.",
+       "I play chess very well.",
+       "What is your body temperature?"
+      ],
+      "answer": 1,
+      "why": "她很瘦。 (Tā hěn shòu.) — She is very thin."
+     },
+     {
+      "mode": "text",
+      "audio": "他有点胖。",
+      "pinyin": "Tā yǒudiǎnr pàng.",
+      "en": "He is a bit fat.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "他有点胖。"
+      ],
+      "answer": 0,
+      "why": "他有点胖。 (Tā yǒudiǎnr pàng.) — He is a bit fat."
+     },
+     {
+      "mode": "text",
+      "audio": "这个菜非常好吃。",
+      "pinyin": "Zhège cài fēicháng hǎochī.",
+      "en": "This dish is very delicious.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "这个菜非常好吃。"
+      ],
+      "answer": 0,
+      "why": "这个菜非常好吃。 (Zhège cài fēicháng hǎochī.) — This dish is very delicious."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "我的家人",
+     "lines": [
+      {
+       "zh": "我有很多爱好。我喜欢下象棋，也喜欢画画儿。",
+       "en": "I have many hobbies. I like playing chess and I also like drawing."
+      },
+      {
+       "zh": "我爸爸喜欢打太极拳，他每天早上都去公园。",
+       "en": "My dad likes tai chi. He goes to the park every morning."
+      },
+      {
+       "zh": "我奶奶今年七十八岁，个子不高，身体很好。",
+       "en": "My grandma is seventy-eight this year. She is not tall and she is in good health."
+      },
+      {
+       "zh": "我妹妹有点儿胖，她最喜欢吃苹果。",
+       "en": "My little sister is a little chubby. Her favourite food is apples."
+      },
+      {
+       "zh": "星期天我们常常一起去体育馆打乒乓球。",
+       "en": "On Sundays we often go to the gym together to play table tennis."
+      }
+     ],
+     "items": [
+      {
+       "q": "他喜欢什么？",
+       "options": [
+        "下象棋和画画儿",
+        "打篮球",
+        "踢足球",
+        "游泳"
+       ],
+       "answer": 0,
+       "why": "第一句：我喜欢下象棋，也喜欢画画儿。"
+      },
+      {
+       "q": "他爸爸每天早上哪儿去？",
+       "options": [
+        "公园",
+        "体育馆",
+        "超市",
+        "学校"
+       ],
+       "answer": 0,
+       "why": "第二句：他每天早上都去公园。"
+      },
+      {
+       "q": "他奶奶多大年纪？",
+       "options": [
+        "七十八岁",
+        "八十七岁",
+        "六十岁",
+        "八十八岁"
+       ],
+       "answer": 0,
+       "why": "第三句：我奶奶今年七十八岁。"
+      },
+      {
+       "q": "他妹妹最喜欢什么？",
+       "options": [
+        "苹果",
+        "香蕉",
+        "面包",
+        "饺子"
+       ],
+       "answer": 0,
+       "why": "第四句：她最喜欢吃苹果。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "他喜欢什么？",
+      "options": [
+       "下象棋和画画儿",
+       "打篮球",
+       "踢足球",
+       "游泳"
+      ],
+      "answer": 0,
+      "why": "第一句：我喜欢下象棋，也喜欢画画儿。"
+     },
+     {
+      "q": "他爸爸每天早上哪儿去？",
+      "options": [
+       "公园",
+       "体育馆",
+       "超市",
+       "学校"
+      ],
+      "answer": 0,
+      "why": "第二句：他每天早上都去公园。"
+     },
+     {
+      "q": "他奶奶多大年纪？",
+      "options": [
+       "七十八岁",
+       "八十七岁",
+       "六十岁",
+       "八十八岁"
+      ],
+      "answer": 0,
+      "why": "第三句：我奶奶今年七十八岁。"
+     },
+     {
+      "q": "他妹妹最喜欢什么？",
+      "options": [
+       "苹果",
+       "香蕉",
+       "面包",
+       "饺子"
+      ],
+      "answer": 0,
+      "why": "第四句：她最喜欢吃苹果。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e7",
+  "title": "Mock Exam 7",
+  "scope": "Lessons 24–26",
+  "lessons": [
+   24,
+   26
+  ],
+  "minutes": 30,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "他唱歌唱 ___ 很好。",
+      "options": [
+       "得",
+       "的",
+       "地",
+       "了"
+      ],
+      "answer": 0,
+      "why": "Mark how well an action is done with 得: 唱得很好。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "今天 ___ 昨天冷。",
+      "options": [
+       "比",
+       "比较",
+       "更",
+       "跟"
+      ],
+      "answer": 0,
+      "why": "比 compares two things: A 比 B + adjective."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这个菜 ___ 好吃。",
+      "options": [
+       "比较",
+       "比",
+       "得",
+       "跟"
+      ],
+      "answer": 0,
+      "why": "比较 means “fairly, relatively” when no second item is compared."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "你 ___ 说话了，快上课了。",
+      "options": [
+       "别",
+       "不",
+       "没",
+       "不用"
+      ],
+      "answer": 0,
+      "why": "别……了 = stop doing something. 别说话了 = stop talking."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "你去吗？___ 去。",
+      "options": [
+       "当然",
+       "比较",
+       "也许",
+       "别"
+      ],
+      "answer": 0,
+      "why": "当然 means “of course” and answers a question directly."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这个菜太 ___ 了，我吃了两杯水。",
+      "options": [
+       "咸",
+       "淡",
+       "甜",
+       "酸"
+      ],
+      "answer": 0,
+      "why": "咸 means salty — the reason for drinking water."
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "他",
+       "唱歌",
+       "唱",
+       "的",
+       "很好"
+      ],
+      "wrong": 3,
+      "fixes": [
+       "得",
+       "地",
+       "了"
+      ],
+      "answer": 0,
+      "why": "The complement marker is 得: 唱得很好。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "今天",
+       "天气",
+       "比",
+       "昨天",
+       "很",
+       "冷"
+      ],
+      "wrong": 4,
+      "fixes": [
+       "更",
+       "太",
+       "最"
+      ],
+      "answer": 0,
+      "why": "In a 比 sentence use 更, not 很: 比昨天更冷。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "这个",
+       "菜",
+       "比",
+       "那个",
+       "一点儿",
+       "好吃"
+      ],
+      "pair": [
+       4,
+       5
+      ],
+      "why": "一点儿 comes after the adjective: 比那个好吃一点儿。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "秋天",
+       "树叶",
+       "黄",
+       "了"
+      ],
+      "answer": "秋天树叶黄了。",
+      "pinyin": "Qiūtiān shùyè huáng le.",
+      "en": "In autumn the leaves turn yellow.",
+      "focus": "秋天",
+      "why": "秋天 — autumn"
+     },
+     {
+      "words": [
+       "房间",
+       "里",
+       "很",
+       "暖和"
+      ],
+      "answer": "房间里很暖和。",
+      "pinyin": "Fángjiān lǐ hěn nuǎnhuo.",
+      "en": "It is very warm in the room.",
+      "focus": "暖和",
+      "why": "暖和 — warm"
+     },
+     {
+      "words": [
+       "他",
+       "的",
+       "发音",
+       "很",
+       "好"
+      ],
+      "answer": "他的发音很好。",
+      "pinyin": "Tā de fāyīn hěn hǎo.",
+      "en": "His pronunciation is very good.",
+      "focus": "发音",
+      "why": "发音 — to pronounce; pronunciation"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "天气预报说明天很热。",
+      "pinyin": "Tiānqì yùbào shuō míngtiān hěn rè.",
+      "en": "The weather forecast says it will be hot tomorrow.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "It is very warm in the room.",
+       "In autumn the leaves turn yellow.",
+       "The weather forecast says it will be hot tomorrow.",
+       "His pronunciation is very good."
+      ],
+      "answer": 2,
+      "why": "天气预报说明天很热。 (Tiānqì yùbào shuō míngtiān hěn rè.) — The weather forecast says it will be hot tomorrow."
+     },
+     {
+      "mode": "meaning",
+      "audio": "她唱歌很好。",
+      "pinyin": "Tā chàng gē hěn hǎo.",
+      "en": "She sings very well.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "It is very warm in the room.",
+       "His pronunciation is very good.",
+       "She sings very well.",
+       "In autumn the leaves turn yellow."
+      ],
+      "answer": 2,
+      "why": "她唱歌很好。 (Tā chàng gē hěn hǎo.) — She sings very well."
+     },
+     {
+      "mode": "text",
+      "audio": "今天很凉快。",
+      "pinyin": "Jīntiān hěn liángkuai.",
+      "en": "It is nicely cool today.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "今天很凉快。"
+      ],
+      "answer": 0,
+      "why": "今天很凉快。 (Jīntiān hěn liángkuai.) — It is nicely cool today."
+     },
+     {
+      "mode": "text",
+      "audio": "我当然想去。",
+      "pinyin": "Wǒ dāngrán xiǎng qù.",
+      "en": "Of course I want to go.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "我当然想去。"
+      ],
+      "answer": 0,
+      "why": "我当然想去。 (Wǒ dāngrán xiǎng qù.) — Of course I want to go."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "请客",
+     "lines": [
+      {
+       "zh": "我的朋友今天请客。",
+       "en": "My friend is treating me today."
+      },
+      {
+       "zh": "我们去了一个很大的食堂。",
+       "en": "We went to a big canteen."
+      },
+      {
+       "zh": "那里的菜比较清淡，不太咸，也不辣。",
+       "en": "The food there is fairly light — not too salty and not spicy."
+      },
+      {
+       "zh": "我觉得那儿的鱼最好吃，我还尝了一点儿饺子。",
+       "en": "I think the fish there is the best, and I also tried some dumplings."
+      },
+      {
+       "zh": "这个食堂的东西不贵，我们吃得很高兴。",
+       "en": "The canteen is not expensive, and we had a very good time eating."
+      }
+     ],
+     "items": [
+      {
+       "q": "谁请客？",
+       "options": [
+        "我的朋友",
+        "他",
+        "他的老师",
+        "他的同学"
+       ],
+       "answer": 0,
+       "why": "第一句：我的朋友今天请客。"
+      },
+      {
+       "q": "那个食堂的菜怎么样？",
+       "options": [
+        "比较清淡",
+        "太辣了",
+        "太咸了",
+        "很甜"
+       ],
+       "answer": 0,
+       "why": "第三句：那里的菜比较清淡。"
+      },
+      {
+       "q": "他觉得什么最好吃？",
+       "options": [
+        "鱼",
+        "饺子",
+        "米饭",
+        "面条"
+       ],
+       "answer": 0,
+       "why": "第四句：我觉得那儿的鱼最好吃。"
+      },
+      {
+       "q": "那个食堂贵吗？",
+       "options": [
+        "不贵",
+        "很贵",
+        "太贵了",
+        "有点儿贵"
+       ],
+       "answer": 0,
+       "why": "最后一句：这个食堂的东西不贵。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "谁请客？",
+      "options": [
+       "我的朋友",
+       "他",
+       "他的老师",
+       "他的同学"
+      ],
+      "answer": 0,
+      "why": "第一句：我的朋友今天请客。"
+     },
+     {
+      "q": "那个食堂的菜怎么样？",
+      "options": [
+       "比较清淡",
+       "太辣了",
+       "太咸了",
+       "很甜"
+      ],
+      "answer": 0,
+      "why": "第三句：那里的菜比较清淡。"
+     },
+     {
+      "q": "他觉得什么最好吃？",
+      "options": [
+       "鱼",
+       "饺子",
+       "米饭",
+       "面条"
+      ],
+      "answer": 0,
+      "why": "第四句：我觉得那儿的鱼最好吃。"
+     },
+     {
+      "q": "那个食堂贵吗？",
+      "options": [
+       "不贵",
+       "很贵",
+       "太贵了",
+       "有点儿贵"
+      ],
+      "answer": 0,
+      "why": "最后一句：这个食堂的东西不贵。"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e8",
+  "title": "Mock Exam 8",
+  "scope": "Lessons 27–28",
+  "lessons": [
+   27,
+   28
+  ],
+  "minutes": 35,
+  "sections": [
+   {
+    "kind": "mc",
+    "title": "Part 1 · Grammar",
+    "hint": "Choose the word that fits the blank.",
+    "items": [
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "___ 你昨天没来上课？",
+      "options": [
+       "为什么",
+       "因为",
+       "什么",
+       "哪"
+      ],
+      "answer": 0,
+      "why": "为什么 asks for a reason. 因为 answers it."
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "我的想法和你 ___ 。",
+      "options": [
+       "一样",
+       "一起",
+       "一些",
+       "一直"
+      ],
+      "answer": 0,
+      "why": "一样 means “the same”: 和你一样。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "这个假期我 ___ 去南方旅行。",
+      "options": [
+       "打算",
+       "上班",
+       "上课",
+       "一定"
+      ],
+      "answer": 0,
+      "why": "打算 + verb states a plan: 打算去南方旅行。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "别 ___ 了，快起床！",
+      "options": [
+       "睡",
+       "睡觉",
+       "睡着",
+       "睡好"
+      ],
+      "answer": 0,
+      "why": "别……了 takes a bare verb: 别睡了。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "他的照相机 ___ 了，不能照相了。",
+      "options": [
+       "坏",
+       "关",
+       "开",
+       "迟到"
+      ],
+      "answer": 0,
+      "why": "坏 means “broken”: 照相机坏了。"
+     },
+     {
+      "q": "Choose the best word for the blank.",
+      "zh": "他上课 ___ 了，老师很不高兴。",
+      "options": [
+       "迟到",
+       "放假",
+       "开门",
+       "关门"
+      ],
+      "answer": 0,
+      "why": "迟到 means “to be late”."
+     }
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": "Part 2 · Find and correct the mistake",
+    "hint": "Tap the wrong word, then choose the correction.",
+    "items": [
+     {
+      "mode": "word",
+      "tokens": [
+       "我们",
+       "二",
+       "个",
+       "人",
+       "一起",
+       "去",
+       "旅行"
+      ],
+      "wrong": 1,
+      "fixes": [
+       "两",
+       "俩",
+       "第"
+      ],
+      "answer": 0,
+      "why": "Before a measure word use 两: 我们两个人。"
+     },
+     {
+      "mode": "swap",
+      "tokens": [
+       "我",
+       "假期",
+       "这个",
+       "打算",
+       "去",
+       "南方",
+       "旅行"
+      ],
+      "pair": [
+       1,
+       2
+      ],
+      "why": "这个假期 is one time phrase: 我这个假期打算去南方旅行。"
+     },
+     {
+      "mode": "word",
+      "tokens": [
+       "这个",
+       "商店",
+       "的",
+       "东西",
+       "很",
+       "贵"
+      ],
+      "wrong": 1,
+      "fixes": [
+       "家",
+       "位",
+       "件"
+      ],
+      "answer": 0,
+      "why": "Shops take the measure word 家: 这家商店。"
+     }
+    ]
+   },
+   {
+    "kind": "build",
+    "title": "Part 3 · Build the sentence",
+    "hint": "Tap the words in the right order.",
+    "items": [
+     {
+      "words": [
+       "这",
+       "是",
+       "商业",
+       "中心"
+      ],
+      "answer": "这是商业中心。",
+      "pinyin": "Zhè shì shāngyè zhōngxīn.",
+      "en": "This is a business centre.",
+      "focus": "商业",
+      "why": "商业 — commerce, business"
+     },
+     {
+      "words": [
+       "学校",
+       "里",
+       "有",
+       "树"
+      ],
+      "answer": "学校里有树。",
+      "pinyin": "Xuéxiào lǐ yǒu shù.",
+      "en": "There are trees at school.",
+      "focus": "树",
+      "why": "树 — tree"
+     },
+     {
+      "words": [
+       "我们",
+       "的",
+       "书",
+       "一样"
+      ],
+      "answer": "我们的书一样。",
+      "pinyin": "Wǒmen de shū yíyàng.",
+      "en": "Our books are the same.",
+      "focus": "一样",
+      "why": "一样 — the same"
+     }
+    ]
+   },
+   {
+    "kind": "listen",
+    "title": "Part 4 · Listening",
+    "hint": "Use the play button as often as you like.",
+    "items": [
+     {
+      "mode": "meaning",
+      "audio": "我想去中国旅行。",
+      "pinyin": "Wǒ xiǎng qù Zhōngguó lǚxíng.",
+      "en": "I want to travel to China.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "This is a business centre.",
+       "There are trees at school.",
+       "I want to travel to China.",
+       "Our books are the same."
+      ],
+      "answer": 2,
+      "why": "我想去中国旅行。 (Wǒ xiǎng qù Zhōngguó lǚxíng.) — I want to travel to China."
+     },
+     {
+      "mode": "meaning",
+      "audio": "树的叶子是绿的。",
+      "pinyin": "Shù de yèzi shì lǜ de.",
+      "en": "The leaves of the tree are green.",
+      "q": "Listen and choose the meaning.",
+      "options": [
+       "This is a business centre.",
+       "There are trees at school.",
+       "The leaves of the tree are green.",
+       "Our books are the same."
+      ],
+      "answer": 2,
+      "why": "树的叶子是绿的。 (Shù de yèzi shì lǜ de.) — The leaves of the tree are green."
+     },
+     {
+      "mode": "text",
+      "audio": "南方很热。",
+      "pinyin": "Nánfāng hěn rè.",
+      "en": "The south is very hot.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "南方很热。"
+      ],
+      "answer": 0,
+      "why": "南方很热。 (Nánfāng hěn rè.) — The south is very hot."
+     },
+     {
+      "mode": "text",
+      "audio": "我们明天放假。",
+      "pinyin": "Wǒmen míngtiān fàng jià.",
+      "en": "We have a holiday tomorrow.",
+      "q": "Listen and choose the sentence you heard.",
+      "options": [
+       "我们明天放假。"
+      ],
+      "answer": 0,
+      "why": "我们明天放假。 (Wǒmen míngtiān fàng jià.) — We have a holiday tomorrow."
+     }
+    ]
+   },
+   {
+    "kind": "read",
+    "title": "Part 5 · Reading",
+    "hint": "Read the passage, then answer the questions.",
+    "passage": {
+     "title": "假期的打算",
+     "lines": [
+      {
+       "zh": "这个假期我打算去南方旅行。",
+       "en": "This holiday I plan to travel to the south."
+      },
+      {
+       "zh": "南方的气候比较湿润，冬天不太冷。",
+       "en": "The climate in the south is fairly humid, and the winter is not very cold."
+      },
+      {
+       "zh": "我想去看那儿的名胜古迹，也想去海边。",
+       "en": "I want to see the famous sights there, and I also want to go to the seaside."
+      },
+      {
+       "zh": "我母亲说，那个城市的文化和北方不一样。",
+       "en": "My mother says the culture of that city is different from the north."
+      },
+      {
+       "zh": "我的照相机坏了，我要买一个，还要买电池。",
+       "en": "My camera is broken. I need to buy one, and I also need to buy batteries."
+      }
+     ],
+     "items": [
+      {
+       "q": "他这个假期打算做什么？",
+       "options": [
+        "去南方旅行",
+        "去北方旅行",
+        "回家",
+        "去上课"
+       ],
+       "answer": 0,
+       "why": "第一句：这个假期我打算去南方旅行。"
+      },
+      {
+       "q": "南方的气候怎么样？",
+       "options": [
+        "比较湿润",
+        "比较干燥",
+        "非常冷",
+        "很热"
+       ],
+       "answer": 0,
+       "why": "第二句：南方的气候比较湿润。"
+      },
+      {
+       "q": "他想去南方看什么？",
+       "options": [
+        "名胜古迹和海",
+        "商店和学校",
+        "医院和银行",
+        "操场和食堂"
+       ],
+       "answer": 0,
+       "why": "第三句：我想去看那儿的名胜古迹，也想去海边。"
+      },
+      {
+       "q": "他为什么要买照相机？",
+       "options": [
+        "因为他的照相机坏了",
+        "因为他的照相机太小",
+        "因为他要去北方",
+        "因为他母亲要"
+       ],
+       "answer": 0,
+       "why": "最后一句：我的照相机坏了，我要买一个。"
+      }
+     ]
+    },
+    "items": [
+     {
+      "q": "他这个假期打算做什么？",
+      "options": [
+       "去南方旅行",
+       "去北方旅行",
+       "回家",
+       "去上课"
+      ],
+      "answer": 0,
+      "why": "第一句：这个假期我打算去南方旅行。"
+     },
+     {
+      "q": "南方的气候怎么样？",
+      "options": [
+       "比较湿润",
+       "比较干燥",
+       "非常冷",
+       "很热"
+      ],
+      "answer": 0,
+      "why": "第二句：南方的气候比较湿润。"
+     },
+     {
+      "q": "他想去南方看什么？",
+      "options": [
+       "名胜古迹和海",
+       "商店和学校",
+       "医院和银行",
+       "操场和食堂"
+      ],
+      "answer": 0,
+      "why": "第三句：我想去看那儿的名胜古迹，也想去海边。"
+     },
+     {
+      "q": "他为什么要买照相机？",
+      "options": [
+       "因为他的照相机坏了",
+       "因为他的照相机太小",
+       "因为他要去北方",
+       "因为他母亲要"
+      ],
+      "answer": 0,
+      "why": "最后一句：我的照相机坏了，我要买一个。"
+     }
+    ]
+   }
+  ]
+ }
+]
