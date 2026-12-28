@@ -523,6 +523,21 @@ def main():
         for sec in ex["sections"]:
             sec["items"] = clean(sec["items"])
 
+    # ------------------------------------------------------------------ grammar lab
+    grammar_lab = []
+    if os.path.exists(os.path.join(CONTENT, "grammar_lab.py")):
+        grammar_lab = load("grammar_lab").build()
+        ids = set()
+        for gp in grammar_lab:
+            if gp["id"] in ids:
+                errors.append("duplicate grammar point id: %s" % gp["id"])
+            ids.add(gp["id"])
+            if len(gp["items"]) < 100:
+                errors.append("grammar point %s has only %d drills" % (gp["id"], len(gp["items"])))
+            for kind in ("mc", "fill", "fix", "build", "tf", "pick"):
+                if not gp["counts"].get(kind):
+                    errors.append("grammar point %s has no %s drills" % (gp["id"], kind))
+
     data = {
         "generated": "2026-12-25",
         "vocab": vocab,
@@ -534,6 +549,7 @@ def main():
         "buildPool": clean([x for lst in build_general.values() for x in lst] +
                            [x for lst in build_pattern.values() for x in lst]),
         "stories": clean(stories),
+        "grammarLab": grammar_lab,
     }
 
     # ------------------------------------------------------------------ global checks
@@ -565,6 +581,8 @@ def main():
         "extra_exams": [(e["id"], sum(len(x["items"]) for x in e["sections"])) for e in data["extraExams"]],
         "radicalPool": len(data["radicalPool"]),
         "radicalGroups": [(g["radical"], len(g["chars"])) for g in data["radicalGroups"]],
+        "grammar_points": len(data["grammarLab"]),
+        "grammar_drills": [len(g["items"]) for g in data["grammarLab"]],
     }
     print(json.dumps(counts, ensure_ascii=False))
 

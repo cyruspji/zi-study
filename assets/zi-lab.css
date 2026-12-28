@@ -237,3 +237,20 @@
 .zl-radquestion { margin: 12px 0 6px; font-weight: 600; }
 .zl-inputrow--soft { display: flex; margin-top: 10px; }
 .zl-input--sm { font-size: 16px; letter-spacing: normal; }
+
+/* grammar lab */
+.zl-struct {
+  font-size: 17px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  border-left: 3px solid var(--color-accent, #b04a52);
+  background: rgba(176, 74, 82, 0.06);
+  border-radius: 4px;
+}
+.zl-card ul.zl-list { margin: 10px 0 0; font-size: 14px; }
+.zl-card ul.zl-list li { margin-bottom: 6px; font-size: 14px; }
+.zl-x { color: #a63b3b; font-weight: 700; margin-right: 4px; }
+.zl-v { color: #44793f; font-weight: 700; margin-right: 4px; }
+.zl-mistake .zl-zh + .zl-zh { display: block; margin-top: 4px; }
+.zl-mistake .zl-zh + .zl-zh + small { margin-top: 6px; }

@@ -126,6 +126,7 @@
     if (view === "radicals") { arg ? startRadical(arg) : renderRadicalIndex(); return; }
     if (view === "fix") { startFix(arg); return; }
     if (view === "build") { startBuild(arg); return; }
+    if (view === "grammar") { arg ? (seg[4] ? startGrammar(arg, seg[4]) : renderGrammarLesson(arg)) : renderGrammarIndex(); return; }
     if (view === "tests") { renderTests(); return; }
     if (view === "test") { startExam(arg); return; }
     if (view === "stories") { renderStories(); return; }
@@ -144,7 +145,7 @@
     body.innerHTML =
       '<p class="zl-eyebrow">Zi · Exam Lab</p>' +
       '<h1>练习与考试</h1>' +
-      '<p>Everything here is built from the ' + D.vocab.length + ' words in your course: handwriting dictation, error hunting, sentence building, ' + D.exams.length + ' mock exams and ' + D.stories.length + ' graded stories.</p>' +
+      '<p>Everything here is built from the ' + D.vocab.length + ' words in your course: handwriting dictation, error hunting, sentence building, ' + D.exams.length + ' mock exams, ' + D.stories.length + ' graded stories and a grammar lab with ' + (D.grammarLab || []).length + ' lessons.</p>' +
       '<div class="zl-card"><h3>Progress on this device</h3>' +
         '<p>' + (n ? "Mock exams finished: " + n + " of " + D.exams.length + " · average best score " + Math.round(avg / n) + "%" : "No mock exam finished yet.") + '</p>' +
         '<p>' + (Object.keys(dict).length ? "Dictation lessons practised: " + Object.keys(dict).length : "No dictation lesson practised yet.") + '</p>' +
@@ -155,9 +156,20 @@
         card("偏旁 · Radical Exam", "Only the radical is shown. Write a whole character that contains it on the pad, from memory, then check the radical really is one of its parts. Every radical in the book, mixed or band by band.", "#/exam/radicals", radGroups().length + " radicals") +
         card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
         card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
+        grammarCard() +
         card("模拟考试 · Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
         card("故事 · Stories", D.stories.length + " stories that grow with your lessons, each with a glossary and questions.", "#/exam/stories", D.stories.length + " stories") +
       '</div>';
+  }
+  function grammarCard() {
+    var pts = D.grammarLab || [];
+    var total = 0;
+    pts.forEach(function (p) { total += p.items.length; });
+    if (!pts.length) return "";
+    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar"><h3>گرامر · Grammar Lab</h3>' +
+      '<p>آموزش کامل گرامر هر درس با مثال، اشتباه‌های رایج و ' + total + ' تمرین: چهار گزینه‌ای، جای خالی، پیدا کردن اشتباه، ساختن جمله، درست/غلط و انتخاب جمله‌ی درست.</p>' +
+      '<div class="zl-card__meta"><span class="zl-pill">' + pts.length + ' grammar lessons</span>' +
+      '<span class="zl-pill">' + total + ' drills</span></div></a>';
   }
   function card(title, desc, href, meta) {
     return '<a class="zl-card zl-card--link" href="' + href + '"><h3>' + esc(title) + '</h3><p>' + esc(desc) + '</p>' +
@@ -603,6 +615,9 @@
     if (q.kind === "radical") return mountRadical(host, q, hooks);
     if (q.kind === "pinyin") return mountPinyin(host, q, hooks);
     if (q.kind === "hanzi") return mountHanzi(host, q, hooks);
+    if (q.kind === "fill") return mountFill(host, q, hooks);
+    if (q.kind === "tf") return mountTf(host, q, hooks);
+    if (q.kind === "pick") return mountPick(host, q, hooks);
   }
 
   function markOptions(box, item, idx) {
@@ -871,7 +886,7 @@
       if (done) return;
       done = true;
       var chosenWords = order.map(function (i) { return scrambled[i]; });
-      var picked = chosenWords.join("");
+      var picked = chosenWords.join("").replace(/[。？！，、；：\s]/g, "");
       var target = String(item.answer).replace(/[。？！，、\s]/g, "");
       var correct = picked === target;
       var extra = '<p class="zl-zh" lang="zh-CN">' + esc(item.answer) + '</p><p>' + esc(item.pinyin || "") + '</p><p>' + esc(item.en || "") + '</p>';
@@ -1151,6 +1166,307 @@
         '<a class="zl-btn" href="#/exam">Menu</a>' +
         '<a class="zl-btn" href="#/exam/tests">Mock exams</a>' +
       '</div>';
+  }
+
+  /* -------------------------------------------------------------- grammar lab */
+  var K_GRAM = "zi-lab-grammar";
+  var GRAM_KINDS = [
+    ["mc", "Multiple choice", "چهار گزینه‌ای"],
+    ["fill", "Fill in the blank", "جای خالی"],
+    ["fix", "Find the mistake", "پیدا کردن اشتباه"],
+    ["build", "Build the sentence", "ساختن جمله"],
+    ["tf", "True or false", "درست یا غلط"],
+    ["pick", "Pick the correct sentence", "انتخاب جمله‌ی درست"],
+  ];
+  var GRAM_LABEL = {};
+  GRAM_KINDS.forEach(function (k) { GRAM_LABEL[k[0]] = k[1]; });
+
+  function grammarPoints() { return D.grammarLab || []; }
+  function grammarPoint(id) {
+    var found = null;
+    grammarPoints().forEach(function (p) { if (p.id === id) found = p; });
+    return found;
+  }
+  function bare(s) {
+    var t = normPinyin(s);
+    if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return t.replace(/[^a-z]/g, "");
+  }
+  function bestPill(h) {
+    if (!h) return "";
+    return '<span class="zl-pill ' + (h.best >= 85 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>';
+  }
+
+  function renderGrammarIndex() {
+    var pts = grammarPoints();
+    if (!pts.length) { renderHome(); return; }
+    var hist = read(K_GRAM, {});
+    var total = 0;
+    pts.forEach(function (p) { total += p.items.length; });
+    var html = '<p class="zl-eyebrow">گرامر · Grammar Lab</p>' +
+      '<h1>آموزش و تمرین گرامر</h1>' +
+      '<p>' + pts.length + ' grammar lessons and ' + total + ' drills. Every lesson opens with a full explanation, a structure box, the mistakes learners really make and worked examples with pinyin. Below that you get at least 100 drills in six shapes: multiple choice, typed blanks, error hunting, sentence building, true or false, and picking the correct sentence.</p>' +
+      '<p>Pick a lesson, read the explanation first, then run the mixed set. When a lesson feels easy, run all of its drills or take the whole-book mixed set.</p>' +
+      '<div class="zl-grid">' +
+        '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar/all/mix"><h3>کل کتاب · All lessons mixed</h3>' +
+        '<p>30 drills drawn from every grammar lesson, all six question types.</p>' +
+        '<div class="zl-card__meta"><span class="zl-pill">30 questions</span>' + bestPill(hist["all|mix"]) + '</div></a>' +
+      '</div>' +
+      '<div class="zl-grid">';
+    pts.forEach(function (p) {
+      html += '<a class="zl-card zl-card--link" href="#/exam/grammar/' + esc(p.id) + '">' +
+        '<h3>' + esc(p.title) + '</h3>' +
+        '<p class="zl-card__zh" lang="zh-CN">' + esc(p.chinese) + '</p>' +
+        '<p>' + esc(p.structure) + '</p>' +
+        '<div class="zl-card__meta"><span class="zl-pill">' + p.items.length + ' drills</span>' +
+        '<span class="zl-pill">' + esc(p.scope) + '</span>' + bestPill(hist[p.id + "|mix"]) + '</div></a>';
+    });
+    html += '</div><div class="zl-row"><a class="zl-btn" href="#/exam">Menu</a></div>';
+    body.innerHTML = html;
+  }
+
+  function renderGrammarLesson(id) {
+    id = decodeURIComponent(id);
+    if (id === "all") { startGrammar("all", "mix"); return; }
+    var p = grammarPoint(id);
+    if (!p) { renderGrammarIndex(); return; }
+    var hist = read(K_GRAM, {});
+    var examples = p.examples.map(function (e) {
+      return '<div class="zl-mistake"><span class="zl-zh" lang="zh-CN">' + esc(e.zh) + '</span>' +
+        '<small>' + esc(e.pinyin) + '</small><small>' + esc(e.en) + '</small></div>';
+    }).join("");
+    var mistakes = p.mistakes.map(function (m) {
+      return '<div class="zl-mistake">' +
+        '<span class="zl-zh" lang="zh-CN"><span class="zl-x">✗</span> ' + esc(m.wrong) + '</span>' +
+        '<span class="zl-zh" lang="zh-CN"><span class="zl-v">✓</span> ' + esc(m.right) + '</span>' +
+        '<small>' + esc(m.why) + '</small></div>';
+    }).join("");
+    var kinds = GRAM_KINDS.map(function (k) {
+      var n = (p.counts || {})[k[0]] || 0;
+      if (!n) return "";
+      return '<a class="zl-btn" href="#/exam/grammar/' + esc(p.id) + '/' + k[0] + '">' + esc(k[1]) + ' · ' + n + '</a>';
+    }).join("");
+    body.innerHTML =
+      '<p class="zl-eyebrow">' + esc(p.book) + ' · ' + esc(p.scope) + ' · 语法</p>' +
+      '<h1>' + esc(p.title) + '</h1>' +
+      '<p class="zl-card__zh" lang="zh-CN">' + esc(p.chinese) + '</p>' +
+      '<div class="zl-card">' +
+        '<p class="zl-struct" lang="zh-CN">' + esc(p.structure) + '</p>' +
+        '<p>' + esc(p.summary) + '</p>' +
+        '<p>' + esc(p.explanation) + '</p>' +
+        '<ul class="zl-list">' + p.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+      '</div>' +
+      '<div class="zl-card"><h3>Examples</h3>' + examples + '</div>' +
+      '<div class="zl-card"><h3>Common mistakes</h3>' + mistakes + '</div>' +
+      '<div class="zl-card zl-card--hero"><h3>Practice · ' + p.items.length + ' drills</h3>' +
+        '<p>Mixed sets pull every question type in turn. The single-type buttons drill one skill at a time.</p>' +
+        '<div class="zl-row" style="margin-top:12px">' +
+          '<a class="zl-btn zl-btn--primary" href="#/exam/grammar/' + esc(p.id) + '/mix">Mixed · 20 questions</a>' +
+          '<a class="zl-btn" href="#/exam/grammar/' + esc(p.id) + '/all">All ' + p.items.length + ' drills</a>' +
+          bestPill(hist[p.id + "|mix"]) +
+        '</div>' +
+        '<div class="zl-row" style="margin-top:10px">' + kinds + '</div>' +
+      '</div>' +
+      '<div class="zl-row"><a class="zl-btn zl-btn--sm" href="#/exam/grammar">All grammar lessons</a>' +
+      '<a class="zl-btn zl-btn--sm" href="#/exam">Menu</a></div>';
+  }
+
+  function mixedDrills(pool, n) {
+    var by = {};
+    pool.forEach(function (x) { (by[x.it.kind] = by[x.it.kind] || []).push(x); });
+    var kinds = Object.keys(by);
+    kinds.forEach(function (k) { by[k] = shuffle(by[k]); });
+    var out = [], guard = 0;
+    while (out.length < n && guard < 400) {
+      guard++;
+      var added = false;
+      for (var i = 0; i < kinds.length && out.length < n; i++) {
+        if (by[kinds[i]].length) { out.push(by[kinds[i]].pop()); added = true; }
+      }
+      if (!added) break;
+    }
+    return shuffle(out);
+  }
+
+  function startGrammar(id, mode) {
+    id = decodeURIComponent(id || "all");
+    mode = mode || "mix";
+    var pool = [];
+    if (id === "all") {
+      grammarPoints().forEach(function (p) {
+        p.items.forEach(function (it) { pool.push({ it: it, point: p }); });
+      });
+    } else {
+      var p = grammarPoint(id);
+      if (!p) { renderGrammarIndex(); return; }
+      p.items.forEach(function (it) { pool.push({ it: it, point: p }); });
+    }
+    var queue;
+    if (mode === "all") queue = pool.slice();
+    else if (mode === "mix") queue = mixedDrills(pool, id === "all" ? 30 : 20);
+    else queue = pool.filter(function (x) { return x.it.kind === mode; });
+    if (!queue.length) { toast("No drills of that kind here."); renderGrammarIndex(); return; }
+    S.gram = { id: id, mode: mode, queue: queue, i: 0, right: 0, wrong: [] };
+    renderGrammarQ();
+  }
+
+  function grammarHint(it) {
+    var en = it.en || "";
+    if (it.kind === "pick") return "";
+    if (it.kind === "build") return it.focus || "";
+    if (it.kind === "mc") return "Choose the word that fits the blank." + (en ? " Meaning: " + en : "");
+    if (it.kind === "fill") return "Type the missing word." + (en ? " Meaning: " + en : "");
+    return en ? "Meaning: " + en : "";
+  }
+
+  function renderGrammarQ() {
+    var s = S.gram;
+    if (!s) { renderGrammarIndex(); return; }
+    if (s.i >= s.queue.length) return renderGrammarResult();
+    var x = s.queue[s.i];
+    var pct = Math.round((s.i / s.queue.length) * 100);
+    body.innerHTML =
+      '<p class="zl-eyebrow">' + esc(x.point.title) + ' · ' + esc(x.point.scope) + '</p>' +
+      '<h1>Question ' + (s.i + 1) + ' of ' + s.queue.length + '</h1>' +
+      '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="zl-card" id="zl-q"></div>' +
+      '<div class="zl-row" style="margin-top:12px">' +
+      (s.id === "all" ? "" : '<a class="zl-btn zl-btn--sm" href="#/exam/grammar/' + esc(s.id) + '">Back to the lesson</a>') +
+      '<a class="zl-btn zl-btn--sm" href="#/exam/grammar">All grammar lessons</a></div>';
+    mountQuestion($("#zl-q", body), {
+      kind: x.it.kind, item: x.it,
+      part: GRAM_LABEL[x.it.kind] || "Grammar",
+      hint: grammarHint(x.it),
+    }, {
+      nextLabel: s.i + 1 === s.queue.length ? "See my result" : "Next question",
+      onAnswer: function (c) { if (c) s.right++; else s.wrong.push(x.it); },
+      onNext: function () { s.i++; renderGrammarQ(); },
+    });
+  }
+
+  function drillText(it) {
+    if (it.kind === "build") return it.answer;
+    if (it.kind === "fix") {
+      var t = it.tokens.slice();
+      t[it.wrong] = it.fixes[it.answer];
+      return t.join("");
+    }
+    if (it.kind === "tf" || it.kind === "pick") return it.kind === "pick" ? it.options[it.answer] : it.zh;
+    return String(it.zh || "").replace(/___/g, it.kind === "fill" ? it.answer : (it.options || [])[it.answer]);
+  }
+
+  function renderGrammarResult() {
+    var s = S.gram;
+    var pct = Math.round((s.right / s.queue.length) * 100);
+    var key = s.id + "|" + s.mode;
+    var hist = read(K_GRAM, {});
+    var prev = hist[key];
+    hist[key] = { best: prev ? Math.max(prev.best, pct) : pct, last: pct };
+    write(K_GRAM, hist);
+    var missed = s.wrong.slice(0, 8).map(function (it) {
+      return '<div class="zl-mistake"><span class="zl-zh" lang="zh-CN">' + esc(drillText(it)) + '</span>' +
+        (it.en ? '<small>' + esc(it.en) + '</small>' : "") + '</div>';
+    }).join("");
+    var back = s.id === "all" ? "#/exam/grammar" : "#/exam/grammar/" + encodeURIComponent(s.id);
+    body.innerHTML =
+      '<p class="zl-eyebrow">Result</p>' +
+      '<h1>' + pct + '% correct</h1>' +
+      '<div class="zl-card">' +
+        '<div class="zl-score"><strong>' + s.right + '/' + s.queue.length + '</strong><span>drills</span></div>' +
+        '<p>' + (pct >= 85 ? "Very solid — try all the drills of this lesson or move to the next grammar point." :
+          pct >= 60 ? "Good base. Re-read the mistakes table, then run the set again." :
+          "Read the lesson page again — the examples and tips carry the rule — then repeat the mixed set.") + '</p>' +
+      '</div>' +
+      (missed ? '<div class="zl-card"><h3>To review</h3>' + missed + '</div>' : "") +
+      '<div class="zl-row">' +
+        '<a class="zl-btn zl-btn--primary" href="#/exam/grammar/' + esc(s.id) + '/' + esc(s.mode) + '">Again</a>' +
+        '<a class="zl-btn" href="' + esc(back) + '">The lesson</a>' +
+        '<a class="zl-btn" href="#/exam/grammar">All grammar lessons</a>' +
+        '<a class="zl-btn" href="#/exam">Menu</a>' +
+      '</div>';
+  }
+
+  function mountFill(host, q, hooks) {
+    var item = q.item;
+    var accepted = (item.accept || []).map(bare).filter(function (x) { return x; });
+    host.innerHTML = qHeader(q) +
+      '<div class="zl-q zl-q--sent" lang="zh-CN">' + esc(item.zh).replace(/___/g, '<span class="zl-blank"></span>') + '</div>' +
+      '<div class="zl-row" style="margin-top:10px">' +
+        '<input class="zl-input zl-input--zh" id="fl-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填写词语" aria-label="Missing word">' +
+        '<button class="zl-btn zl-btn--primary" id="fl-check" type="button">Check</button>' +
+      '</div>' +
+      '<p class="zl-hintline">Type the Chinese word. Pinyin (shi or shì) is accepted as well.</p>' +
+      '<div id="fl-out"></div>';
+    var input = $("#fl-in", host), out = $("#fl-out", host), done = false;
+    function submit() {
+      if (done) return;
+      var raw = String(input.value || "").trim();
+      if (!raw) { toast("Type the missing word first."); return; }
+      done = true;
+      var typed = raw.replace(/\s+/g, "");
+      var correct = typed === item.answer || accepted.indexOf(bare(raw)) >= 0;
+      var extra = '<p class="zl-zh" lang="zh-CN">' + esc(String(item.zh).replace(/___/g, item.answer)) + '</p>' +
+        '<p>The missing word is <b>' + esc(item.answer) + '</b>.</p>';
+      var fb = document.createElement("div");
+      fb.innerHTML = feedbackHTML(correct, item.why || "", extra);
+      out.appendChild(fb.firstChild);
+      input.disabled = true;
+      $("#fl-check", host).disabled = true;
+      hooks.onAnswer && hooks.onAnswer(correct);
+      if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+    }
+    $("#fl-check", host).addEventListener("click", submit);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+  }
+
+  function mountTf(host, q, hooks) {
+    var item = q.item;
+    host.innerHTML = qHeader(q) +
+      '<div class="zl-q zl-q--sent zl-zh" lang="zh-CN">' + esc(item.zh) + '</div>' +
+      '<div class="zl-options"></div>';
+    var box = $(".zl-options", host);
+    var want = item.ok ? 0 : 1;
+    ["Correct ✓", "There is a mistake ✗"].forEach(function (label, idx) {
+      var b = document.createElement("button");
+      b.className = "zl-opt";
+      b.type = "button";
+      b.innerHTML = '<b>' + "AB".charAt(idx) + '</b><span>' + esc(label) + '</span>';
+      b.addEventListener("click", function () {
+        if (box.dataset.done) return;
+        box.dataset.done = "1";
+        var correct = idx === want;
+        $$(".zl-opt", box).forEach(function (x, k) {
+          x.disabled = true;
+          if (k === want) x.classList.add("is-right");
+          if (k === idx && !correct) x.classList.add("is-wrong");
+        });
+        var extra = item.ok ? "" : '<p class="zl-zh" lang="zh-CN">' + esc(item.fix) + '</p>';
+        var fb = document.createElement("div");
+        fb.innerHTML = feedbackHTML(correct, item.why || "", extra);
+        host.appendChild(fb.firstChild);
+        hooks.onAnswer && hooks.onAnswer(correct);
+        if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function mountPick(host, q, hooks) {
+    var item = q.item;
+    host.innerHTML = qHeader(q) +
+      '<p class="zl-prompt">' + esc(item.q || "Which sentence is written correctly?") + '</p>' +
+      '<div class="zl-options"></div>';
+    var box = $(".zl-options", host);
+    optionButtons(box, item, true, function (idx) {
+      var correct = idx === item.answer;
+      markOptions(box, item, idx);
+      var fb = document.createElement("div");
+      fb.innerHTML = feedbackHTML(correct, item.why || "",
+        '<p class="zl-zh" lang="zh-CN">' + esc(item.options[item.answer]) + '</p>');
+      host.appendChild(fb.firstChild);
+      hooks.onAnswer && hooks.onAnswer(correct);
+      if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+    });
   }
 
   /* -------------------------------------------------------------------- exams */
