@@ -402,9 +402,13 @@ def main():
         stories_by_band.setdefault(st["_band"], []).append(st)
 
     full_sections = [
-        {"kind": "radical", "title": "Part 1 · Build characters from parts",
-         "hint": "All eight lesson bands: look at the parts, then choose the character (or the parts that build it).",
-         "items": round_robin(radical, 10)},
+        {"kind": "hanzi", "title": "Part 1 · Write the character from its parts",
+         "hint": "Only the parts are given — no pinyin, no meaning, no options. Write the character from memory (type it, or use the pad and check yourself).",
+         "items": [{"q": "Which character is built from these parts?",
+                    "parts": w["parts"], "answer": w["char"], "pinyin": w["pinyin"],
+                    "en": w["en"], "why": w["why"]}
+                   for w in round_robin({i: [x for x in radical_pool if x["scope"] == bd["scope"]]
+                                         for i, bd in enumerate(BANDS)}, 10)]},
         {"kind": "pinyin", "title": "Part 2 · Write the pinyin",
          "hint": "Type the pinyin with tone marks. Tone numbers (ni3) are accepted.",
          "items": round_robin(pinyin, 10)},

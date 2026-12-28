@@ -402,9 +402,10 @@
       '<h1>Character ' + (d.i + 1) + ' of ' + d.pool.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="zl-card">' +
-        '<p class="zl-prompt">Which character is built from these parts? Write it on the pad.</p>' +
+        '<p class="zl-prompt">Which character is built from these parts? Write it on the pad — from memory.</p>' +
         '<div class="zl-parts">' + it.parts.map(function (p) { return '<span lang="zh-CN">' + esc(p) + '</span>'; }).join('<i>+</i>') + '</div>' +
-        '<p class="zl-prompt"><b>' + esc(it.pinyin) + '</b> — ' + esc(it.en) + '</p>' +
+        '<div class="zl-row"><button class="zl-btn zl-btn--sm" id="rd-clue" type="button">Show clue (pinyin + meaning)</button></div>' +
+        '<p class="zl-prompt" id="rd-clue-text" hidden></p>' +
         '<div class="zl-pad"><div class="zl-pad__bg"></div><canvas id="rd-canvas"></canvas><span class="zl-pad__hint">write here</span></div>' +
         '<div class="zl-row">' +
           '<button class="zl-btn zl-btn--sm" id="rd-undo" type="button">Undo last stroke</button>' +
@@ -417,6 +418,12 @@
       '<div class="zl-row"><a class="zl-btn zl-btn--sm" href="#/exam/radicals">Radical exam menu</a></div>';
 
     var pad = attachPad($("#rd-canvas", body), d.strokes);
+    $("#rd-clue", body).addEventListener("click", function () {
+      var box = $("#rd-clue-text", body);
+      box.hidden = false;
+      box.innerHTML = '<b>' + esc(it.pinyin) + '</b> — ' + esc(it.en);
+      $("#rd-clue", body).disabled = true;
+    });
     $("#rd-undo", body).addEventListener("click", function () { d.strokes.pop(); pad.redraw(); });
     $("#rd-clear", body).addEventListener("click", function () { d.strokes.length = 0; pad.redraw(); });
     $("#rd-show", body).addEventListener("click", function () {
@@ -856,10 +863,13 @@
   function mountHanzi(host, q, hooks) {
     var item = q.item;
     var accepted = [item.answer].concat(item.accept || []);
-    host.innerHTML = qHeader(q) +
-      '<p class="zl-prompt">Write the character for this word.</p>' +
-      '<div class="zl-q zl-q--sent"><b>' + esc(item.pinyin) + '</b></div>' +
-      '<p class="zl-prompt">' + esc(item.en || "") + '</p>' +
+    var head = item.parts
+      ? '<p class="zl-prompt">Which character is built from these parts? Write it from memory — no options, no pinyin.</p>' +
+        '<div class="zl-parts">' + item.parts.map(function (p) { return '<span lang="zh-CN">' + esc(p) + '</span>'; }).join('<i>+</i>') + '</div>'
+      : '<p class="zl-prompt">Write the character for this word.</p>' +
+        '<div class="zl-q zl-q--sent"><b>' + esc(item.pinyin) + '</b></div>' +
+        '<p class="zl-prompt">' + esc(item.en || "") + '</p>';
+    host.innerHTML = qHeader(q) + head +
       '<div class="zl-row" style="margin-top:10px">' +
         '<input class="zl-input zl-input--zh" id="hz-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入汉字" aria-label="Character answer">' +
         '<button class="zl-btn zl-btn--primary" id="hz-check" type="button">Check</button>' +
