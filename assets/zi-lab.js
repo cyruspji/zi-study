@@ -152,7 +152,7 @@
       fullExamCard() +
       '<div class="zl-grid">' +
         card("听写 · Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
-        card("偏旁 · Radical Exam", "You are given the parts and write the whole character on the pad. Every radical in the book, mixed or band by band.", "#/exam/radicals", (D.radicalPool || []).length + " characters") +
+        card("偏旁 · Radical Exam", "Only the radical is shown. Write a whole character that contains it on the pad, from memory, then check the radical really is one of its parts. Every radical in the book, mixed or band by band.", "#/exam/radicals", radGroups().length + " radicals") +
         card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
         card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
         card("模拟考试 · Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
@@ -354,27 +354,172 @@
 
   /* ------------------------------------------------------------- radical exam */
   var K_RAD = "zi-lab-radicals";
+  var RAD_INDEX = null;
+
+  function radGroups() { return D.radicalGroups || []; }
+
+  /* char -> { group, entry } so a typed answer can be checked against the book */
+  function radIndex() {
+    if (RAD_INDEX) return RAD_INDEX;
+    RAD_INDEX = {};
+    radGroups().forEach(function (g) {
+      (g.chars || []).forEach(function (c) {
+        if (!RAD_INDEX[c.char]) RAD_INDEX[c.char] = { group: g, entry: c };
+      });
+    });
+    return RAD_INDEX;
+  }
+
+  function radPartsHTML(parts) {
+    return (parts || []).map(function (p, i) {
+      return '<span lang="zh-CN"' + (i === 0 ? ' class="zl-radpart"' : '') + '>' + esc(p) + '</span>';
+    }).join('<i>+</i>');
+  }
+
+  function radListHTML(group) {
+    return '<p class="zl-radlist__title">Characters in your book with ' + esc(group.radical) + '</p>' +
+      '<div class="zl-radlist">' + (group.chars || []).map(function (c) {
+        return '<div class="zl-radrow">' +
+          '<b lang="zh-CN">' + esc(c.char) + '</b>' +
+          '<span class="zl-radbreak" lang="zh-CN">' + radPartsHTML(c.parts) + '</span>' +
+          '<small>' + esc(c.pinyin) + (c.en ? ' — ' + esc(c.en) : '') + '</small>' +
+        '</div>';
+      }).join("") + '</div>';
+  }
+
+  /* One radical is shown. The learner writes any whole character that really
+     contains it — on the pad, from memory — and then checks the answer: the
+     characters of the book with that radical are listed with their parts, so the
+     radical can be confirmed as one of the parts of the character written. */
+  function radicalWidget(host, group, opts) {
+    opts = opts || {};
+    var radical = group.radical;
+    var chars = group.chars || [];
+    var accepted = chars.map(function (c) { return c.char; });
+    var byChar = {};
+    chars.forEach(function (c) { byChar[c.char] = c; });
+    var done = false;
+
+    host.innerHTML =
+      (opts.prompt === "" ? "" : '<p class="zl-prompt">' + esc(opts.prompt || "Write a whole character that contains this radical — from memory.") + '</p>') +
+      '<div class="zl-radical" lang="zh-CN">' + esc(radical) + '</div>' +
+      '<div class="zl-pad"><div class="zl-pad__bg"></div><canvas></canvas><span class="zl-pad__hint">write the whole character</span></div>' +
+      '<div class="zl-row">' +
+        '<button class="zl-btn zl-btn--sm" type="button" data-rad="undo">Undo last stroke</button>' +
+        '<button class="zl-btn zl-btn--sm" type="button" data-rad="clear">Clear</button>' +
+        '<span class="zl__spacer"></span>' +
+        '<button class="zl-btn zl-btn--primary zl-btn--sm" type="button" data-rad="check">Check</button>' +
+      '</div>' +
+      '<div class="zl-inputrow zl-inputrow--soft">' +
+        '<input class="zl-input zl-input--sm" type="text" lang="zh-CN" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Or type it to check the character" aria-label="Type the character you wrote">' +
+      '</div>' +
+      '<div data-rad="out"></div>';
+
+    var input = $("input", host), out = $('[data-rad="out"]', host);
+    var checkBtn = $('[data-rad="check"]', host);
+    var strokes = [];
+    var pad = attachPad($("canvas", host), strokes);
+
+    $('[data-rad="undo"]', host).addEventListener("click", function () { strokes.pop(); pad.redraw(); });
+    $('[data-rad="clear"]', host).addEventListener("click", function () { strokes.length = 0; pad.redraw(); });
+    checkBtn.addEventListener("click", check);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+
+    /* One settled answer: show the verdict, score it once, then offer the way on. */
+    function finish(correct, inner) {
+      if (done) return;
+      done = true;
+      input.disabled = true;
+      checkBtn.disabled = true;
+      out.innerHTML = '<div class="zl-feedback ' + (correct ? "is-right" : "is-wrong") + '">' +
+        '<strong>' + (correct ? "Correct" : "Not quite") + '</strong>' +
+        (inner || '<p>' + esc(correct
+          ? "Your character does contain " + radical + "."
+          : "That character does not contain " + radical + ".") + '</p>') +
+        (opts.why ? '<p>' + esc(opts.why) + '</p>' : "") +
+      '</div>';
+      opts.onDone && opts.onDone(correct);
+      if (opts.nextLabel && opts.onNext) {
+        var row = document.createElement("div");
+        row.className = "zl-row";
+        row.style.marginTop = "12px";
+        var b = document.createElement("button");
+        b.className = "zl-btn zl-btn--primary";
+        b.type = "button";
+        b.textContent = opts.nextLabel;
+        b.addEventListener("click", function () { opts.onNext(); });
+        row.appendChild(b);
+        host.appendChild(row);
+      }
+    }
+
+    /* No typed answer yet: show every character of the book with this radical and
+       let the learner hold their own writing against the list. */
+    function selfCheck(intro, question) {
+      out.innerHTML = '<div class="zl-feedback">' +
+        '<strong>' + esc(intro) + '</strong>' +
+        (question ? '<p class="zl-radquestion">' + esc(question) + '</p>' : "") +
+        radListHTML(group) +
+        '<div class="zl-row">' +
+          '<button class="zl-btn zl-btn--primary zl-btn--sm" type="button" data-rad="hit">Yes — it is one of these</button>' +
+          '<button class="zl-btn zl-btn--sm" type="button" data-rad="miss">No — I missed it</button>' +
+        '</div>' +
+      '</div>';
+      $('[data-rad="hit"]', out).addEventListener("click", function () { finish(true); });
+      $('[data-rad="miss"]', out).addEventListener("click", function () { finish(false); });
+      if (out.scrollIntoView) { try { out.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+    }
+
+    function check() {
+      if (done) return;
+      var val = String(input.value || "").replace(/\s+/g, "");
+      if (!val) {
+        return selfCheck("Check yourself",
+          "Does the character you wrote contain " + radical + "? Here is every character of your book with that radical:");
+      }
+      if (val.length > 1) { val = val.charAt(0); input.value = val; }
+      if (accepted.indexOf(val) >= 0) {
+        var entry = byChar[val];
+        return finish(true,
+          '<p><span class="zl-zh" lang="zh-CN">' + esc(val) + '</span> = ' + esc((entry.parts || []).join(" + ")) + '</p>' +
+          '<p>' + esc(entry.pinyin) + (entry.en ? ' — ' + esc(entry.en) : '') + '</p>' +
+          '<p>' + esc(radical) + ' really is one of its parts.</p>');
+      }
+      var other = radIndex()[val];
+      if (other) {
+        return finish(false,
+          '<p><span class="zl-zh" lang="zh-CN">' + esc(val) + '</span> = ' + esc((other.entry.parts || []).join(" + ")) +
+            ' — that is ' + esc(other.group.radical) + ', not ' + esc(radical) + '.</p>' + radListHTML(group));
+      }
+      selfCheck("Not in your book",
+        "“" + val + "” is not one of the characters with " + radical + " in this book, so it is not marked. Compare what you wrote with the list — does it contain " + radical + "?");
+    }
+  }
 
   function renderRadicalIndex() {
-    var pool = D.radicalPool || [];
+    var pool = radGroups();
     var hist = read(K_RAD, {});
     var scopes = [];
-    pool.forEach(function (it) { if (it.scope && scopes.indexOf(it.scope) < 0) scopes.push(it.scope); });
+    pool.forEach(function (g) {
+      (g.chars || []).forEach(function (c) { if (c.scope && scopes.indexOf(c.scope) < 0) scopes.push(c.scope); });
+    });
     function meta(key, n) {
       var h = hist[key];
-      return '<div class="zl-card__meta"><span class="zl-pill">' + n + ' characters</span>' +
+      return '<div class="zl-card__meta"><span class="zl-pill">' + n + ' radicals</span>' +
         (h ? '<span class="zl-pill ' + (h.best >= 90 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>' : "") +
         '</div>';
     }
     var html = '<p class="zl-eyebrow">偏旁 · Radicals</p><h1>Radical exam</h1>' +
-      '<p>You are given the parts — for example 亻 + 尔 — and you write the whole character on the pad. The pinyin and the meaning sit underneath as a clue. Mixed practice shuffles every character in the book; the other cards go band by band, lesson by lesson.</p>' +
+      '<p>Only the radical is shown — one character, on its own. Write a whole character that contains it on the pad, from memory, then check the answer: every character in your book with that radical is listed with its parts, so you can see whether the radical really was inside the character you wrote. Mixed practice walks through every radical in the book; the other cards go band by band, lesson by lesson.</p>' +
       '<div class="zl-grid">' +
-      '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/radicals/mix"><h3>Mixed · all characters</h3>' +
-      '<p>All ' + pool.length + ' characters of the whole book, in random order.</p>' + meta("mix", pool.length) + '</a>';
+      '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/radicals/mix"><h3>Mixed · all radicals</h3>' +
+      '<p>All ' + pool.length + ' radicals of the whole book, in random order.</p>' + meta("mix", pool.length) + '</a>';
     scopes.forEach(function (sc) {
-      var n = pool.filter(function (it) { return it.scope === sc; }).length;
+      var n = pool.filter(function (g) {
+        return (g.chars || []).some(function (c) { return c.scope === sc; });
+      }).length;
       html += '<a class="zl-card zl-card--link" href="#/exam/radicals/' + encodeURIComponent(sc) + '">' +
-        '<h3>' + esc(sc) + '</h3><p>' + n + ' characters</p>' + meta(sc, n) + '</a>';
+        '<h3>' + esc(sc) + '</h3><p>' + n + ' radicals</p>' + meta(sc, n) + '</a>';
     });
     html += '</div><div class="zl-row"><a class="zl-btn" href="#/exam">Menu</a></div>';
     body.innerHTML = html;
@@ -382,11 +527,13 @@
 
   function startRadical(key) {
     key = decodeURIComponent(key);
-    var pool = (D.radicalPool || []).filter(function (it) { return key === "mix" || it.scope === key; });
+    var pool = radGroups().filter(function (g) {
+      return key === "mix" || (g.chars || []).some(function (c) { return c.scope === key; });
+    });
     if (!pool.length) { renderRadicalIndex(); return; }
     if (key === "mix") pool = shuffle(pool);
     S.rad = { pool: pool, i: 0, hits: 0, missed: [], strokes: [], key: key,
-      title: key === "mix" ? "Mixed · all characters" : key, done: false };
+      title: key === "mix" ? "Mixed · all radicals" : key, done: false };
     renderRadical();
   }
 
@@ -395,53 +542,21 @@
     var d = S.rad;
     if (!d) { renderRadicalIndex(); return; }
     if (d.done) return renderRadicalResult();
-    var it = d.pool[d.i];
+    var g = d.pool[d.i];
     var pct = Math.round((d.i / d.pool.length) * 100);
     body.innerHTML =
       '<p class="zl-eyebrow">' + esc(d.title) + ' · 偏旁</p>' +
-      '<h1>Character ' + (d.i + 1) + ' of ' + d.pool.length + '</h1>' +
+      '<h1>Radical ' + (d.i + 1) + ' of ' + d.pool.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="zl-card">' +
-        '<p class="zl-prompt">Which character is built from these parts? Write it on the pad — from memory.</p>' +
-        '<div class="zl-parts">' + it.parts.map(function (p) { return '<span lang="zh-CN">' + esc(p) + '</span>'; }).join('<i>+</i>') + '</div>' +
-        '<div class="zl-row"><button class="zl-btn zl-btn--sm" id="rd-clue" type="button">Show clue (pinyin + meaning)</button></div>' +
-        '<p class="zl-prompt" id="rd-clue-text" hidden></p>' +
-        '<div class="zl-pad"><div class="zl-pad__bg"></div><canvas id="rd-canvas"></canvas><span class="zl-pad__hint">write here</span></div>' +
-        '<div class="zl-row">' +
-          '<button class="zl-btn zl-btn--sm" id="rd-undo" type="button">Undo last stroke</button>' +
-          '<button class="zl-btn zl-btn--sm" id="rd-clear" type="button">Clear</button>' +
-          '<span class="zl__spacer"></span>' +
-          '<button class="zl-btn zl-btn--sm" id="rd-show" type="button">Show answer</button>' +
-        '</div>' +
-        '<div id="rd-answer" class="zl-feedback" hidden></div>' +
-      '</div>' +
+      '<div class="zl-card" id="rd-card"></div>' +
       '<div class="zl-row"><a class="zl-btn zl-btn--sm" href="#/exam/radicals">Radical exam menu</a></div>';
-
-    var pad = attachPad($("#rd-canvas", body), d.strokes);
-    $("#rd-clue", body).addEventListener("click", function () {
-      var box = $("#rd-clue-text", body);
-      box.hidden = false;
-      box.innerHTML = '<b>' + esc(it.pinyin) + '</b> — ' + esc(it.en);
-      $("#rd-clue", body).disabled = true;
-    });
-    $("#rd-undo", body).addEventListener("click", function () { d.strokes.pop(); pad.redraw(); });
-    $("#rd-clear", body).addEventListener("click", function () { d.strokes.length = 0; pad.redraw(); });
-    $("#rd-show", body).addEventListener("click", function () {
-      var box = $("#rd-answer", body);
-      if (!box.hidden) return;
-      box.hidden = false;
-      box.innerHTML =
-        '<strong>Answer</strong>' +
-        '<p class="zl-zh" lang="zh-CN">' + esc(it.char) + '</p>' +
-        '<p>' + esc(it.pinyin) + ' — ' + esc(it.en) + '</p>' +
-        (it.why ? '<p>' + esc(it.why) + '</p>' : "") +
-        '<div class="zl-row">' +
-          '<button class="zl-btn zl-btn--primary zl-btn--sm" id="rd-hit" type="button">I wrote it correctly</button>' +
-          '<button class="zl-btn zl-btn--sm" id="rd-miss" type="button">I missed it</button>' +
-        '</div>';
-      $("#rd-hit", body).addEventListener("click", function () { d.hits++; nextRadical(); });
-      $("#rd-miss", body).addEventListener("click", function () { d.missed.push(it.char); nextRadical(); });
-      if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+    radicalWidget($("#rd-card", body), g, {
+      prompt: "Write one whole character that contains this radical — from memory. Then check that the radical really is one of its parts.",
+      onDone: function (correct) {
+        if (correct) d.hits++; else d.missed.push(g.radical);
+      },
+      nextLabel: d.i + 1 === d.pool.length ? "See my result" : "Next radical",
+      onNext: function () { nextRadical(); }
     });
   }
 
@@ -468,10 +583,10 @@
       '<p class="zl-eyebrow">' + esc(d.title) + ' · result</p>' +
       '<h1>' + pct + '% written correctly</h1>' +
       '<div class="zl-card">' +
-        '<div class="zl-score"><strong>' + pct + '%</strong><span>' + d.hits + ' of ' + d.pool.length + ' characters</span></div>' +
+        '<div class="zl-score"><strong>' + pct + '%</strong><span>' + d.hits + ' of ' + d.pool.length + ' radicals</span></div>' +
         (d.missed.length
-          ? '<p>Characters to write again:</p><p class="zl-q" lang="zh-CN">' + esc(d.missed.join(" ")) + '</p>'
-          : '<p>Every character written — try the mixed set or the next band.</p>') +
+          ? '<p>Radicals to practise again:</p><p class="zl-q" lang="zh-CN">' + esc(d.missed.join(" ")) + '</p>'
+          : '<p>Every radical matched with a character — try the mixed set or the next band.</p>') +
       '</div>' +
       '<div class="zl-row">' +
         '<a class="zl-btn zl-btn--primary" href="#/exam/radicals/' + encodeURIComponent(d.key) + '">Practise again</a>' +
@@ -776,8 +891,24 @@
   }
 
   /* ------------------------------------------------------- radicals and writing */
+  /* Exam question: only the radical is shown, the learner writes a character that
+     really contains it, then checks the radical against the character's parts. */
+  function mountRadicalWrite(host, q, hooks) {
+    var item = q.item;
+    host.innerHTML = qHeader(q) + '<div id="zl-rad-write"></div>';
+    radicalWidget($("#zl-rad-write", host), { radical: item.radical, chars: item.chars || [] }, {
+      prompt: q.hint ? "" : (item.q || "Write a whole character that contains this radical — from memory."),
+      why: item.why || "",
+      onDone: function (correct) {
+        hooks.onAnswer && hooks.onAnswer(correct);
+        if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
+      }
+    });
+  }
+
   function mountRadical(host, q, hooks) {
     var item = q.item;
+    if (!item.options) return mountRadicalWrite(host, q, hooks);
     var parts = item.parts || null;
     var head = parts
       ? '<div class="zl-parts">' + parts.map(function (p) { return '<span lang="zh-CN">' + esc(p) + '</span>'; }).join('<i>+</i>') + '</div>'
@@ -1097,6 +1228,7 @@
   }
 
   function renderExamQ() {
+    cleanupPad();
     var s = S.exam;
     if (!s) { renderTests(); return; }
     if (s.i >= s.queue.length) return renderExamResult();
@@ -1144,7 +1276,9 @@
       if (q.kind === "mc" || q.kind === "read") detail = '<div class="zl-zh" lang="zh-CN">' + esc(String(item.zh || "").replace(/___/g, "____")) + '</div>';
       if (q.kind === "listen") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.audio) + '</div>';
       if (q.kind === "fix") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.tokens.join("")) + '</div>';
-      if (q.kind === "radical") detail = '<div class="zl-zh" lang="zh-CN">' + esc((item.parts ? item.parts.join(" + ") + " → " : item.char + " → ") + item.options[item.answer]) + '</div>';
+      if (q.kind === "radical") detail = item.options
+        ? '<div class="zl-zh" lang="zh-CN">' + esc((item.parts ? item.parts.join(" + ") + " → " : item.char + " → ") + item.options[item.answer]) + '</div>'
+        : '<div class="zl-zh" lang="zh-CN">' + esc(item.radical) + ' → ' + esc((item.accept || []).slice(0, 6).join(" ") + ((item.accept || []).length > 6 ? " …" : "")) + '</div>';
       if (q.kind === "pinyin") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.zh) + ' — ' + esc(item.answer) + '</div>';
       if (q.kind === "hanzi") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.answer) + ' <small>' + esc(item.pinyin) + '</small></div>';
       if (q.kind === "build") detail = '<div class="zl-zh" lang="zh-CN">' + esc(item.answer) + '</div>';

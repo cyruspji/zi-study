@@ -213,3 +213,27 @@
   background: linear-gradient(180deg, #ffffff 0%, #fbf2f0 100%);
 }
 .zl-card--hero h3 { color: var(--color-accent, #b04a52); }
+
+/* radical exam: one radical on its own, then the characters that contain it */
+.zl-radical {
+  margin: 8px 0 2px;
+  font-size: clamp(64px, 16vw, 92px);
+  line-height: 1.05;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.zl-radlist__title { margin: 12px 0 6px; font-size: 13px; font-weight: 600; color: var(--color-muted, #44564a); }
+.zl-radlist { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.zl-radrow {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  padding: 6px 9px; border: 1px solid var(--color-line, #cfd8cb); border-radius: 5px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.zl-radrow b { font-size: 26px; line-height: 1.1; }
+.zl-radbreak { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; color: var(--color-muted, #44564a); }
+.zl-radbreak i { font-style: normal; }
+.zl-radbreak .zl-radpart { font-weight: 700; color: #2f5d33; }
+.zl-radrow small { flex-basis: 100%; font-size: 12px; }
+.zl-radquestion { margin: 12px 0 6px; font-weight: 600; }
+.zl-inputrow--soft { display: flex; margin-top: 10px; }
+.zl-input--sm { font-size: 16px; letter-spacing: normal; }

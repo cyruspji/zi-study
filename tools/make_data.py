@@ -206,6 +206,64 @@ def main():
                                  "why": it.get("why", ""), "scope": it["scope"],
                                  "lessons": it["lessons"]})
 
+    # ---- radical groups: one radical -> every character in the book that contains it.
+    # The radical exam only shows the radical, so the learner can write any character of
+    # the group and then check that the radical really is one of its parts.
+    radical_groups = []
+    group_index = {}
+    for entry in radical_pool:
+        rad = entry["parts"][0]
+        group = group_index.get(rad)
+        if group is None:
+            group = {"radical": rad, "chars": []}
+            group_index[rad] = group
+            radical_groups.append(group)
+        if any(c["char"] == entry["char"] for c in group["chars"]):
+            continue
+        group["chars"].append({
+            "char": entry["char"],
+            "parts": entry["parts"],
+            "pinyin": entry["pinyin"],
+            "en": entry["en"],
+            "scope": entry["scope"],
+            "lessons": entry["lessons"],
+        })
+
+    def radical_item(group):
+        chars = group["chars"]
+        sample = ", ".join("%s (%s)" % (c["char"], " + ".join(c["parts"])) for c in chars[:4])
+        if len(chars) > 4:
+            sample += ", …"
+        return {
+            "q": "Write a whole character that contains this radical.",
+            "radical": group["radical"],
+            "accept": [c["char"] for c in chars],
+            "chars": [{"char": c["char"], "parts": c["parts"], "pinyin": c["pinyin"], "en": c["en"]}
+                      for c in chars],
+            "why": "%s is one of the parts of %s." % (group["radical"], sample),
+            "scope": chars[0]["scope"],
+        }
+
+    def radical_groups_for_full_exam(n):
+        """One radical per lesson band, then the richest groups, never repeating a radical."""
+        picked, seen = [], set()
+        for band in BANDS:
+            for group in radical_groups:
+                if group["radical"] in seen:
+                    continue
+                if any(c["scope"] == band["scope"] for c in group["chars"]):
+                    picked.append(group)
+                    seen.add(group["radical"])
+                    break
+        for group in sorted(radical_groups, key=lambda g: (-len(g["chars"]), g["radical"])):
+            if len(picked) >= n:
+                break
+            if group["radical"] in seen:
+                continue
+            picked.append(group)
+            seen.add(group["radical"])
+        return picked[:n]
+
     # ---- pinyin bank
     pmod = load("pinyin")
     pinyin = {}
@@ -402,13 +460,9 @@ def main():
         stories_by_band.setdefault(st["_band"], []).append(st)
 
     full_sections = [
-        {"kind": "hanzi", "title": "Part 1 · Write the character from its parts",
-         "hint": "Only the parts are given — no pinyin, no meaning, no options. Write the character from memory (type it, or use the pad and check yourself).",
-         "items": [{"q": "Which character is built from these parts?",
-                    "parts": w["parts"], "answer": w["char"], "pinyin": w["pinyin"],
-                    "en": w["en"], "why": w["why"]}
-                   for w in round_robin({i: [x for x in radical_pool if x["scope"] == bd["scope"]]
-                                         for i, bd in enumerate(BANDS)}, 10)]},
+        {"kind": "radical", "title": "Part 1 · Write from the radical",
+         "hint": "Only the radical is given — no other part, no pinyin, no options. Write a whole character that contains it from memory, on the pad, then check that the radical really is one of its parts.",
+         "items": [radical_item(g) for g in radical_groups_for_full_exam(10)]},
         {"kind": "pinyin", "title": "Part 2 · Write the pinyin",
          "hint": "Type the pinyin with tone marks. Tone numbers (ni3) are accepted.",
          "items": round_robin(pinyin, 10)},
@@ -475,6 +529,7 @@ def main():
         "exams": exams,
         "extraExams": extra_exams,
         "radicalPool": radical_pool,
+        "radicalGroups": radical_groups,
         "fixPool": clean(fix_items),
         "buildPool": clean([x for lst in build_general.values() for x in lst] +
                            [x for lst in build_pattern.values() for x in lst]),
@@ -509,6 +564,7 @@ def main():
         "story_lines": [len(s["lines"]) for s in data["stories"]],
         "extra_exams": [(e["id"], sum(len(x["items"]) for x in e["sections"])) for e in data["extraExams"]],
         "radicalPool": len(data["radicalPool"]),
+        "radicalGroups": [(g["radical"], len(g["chars"])) for g in data["radicalGroups"]],
     }
     print(json.dumps(counts, ensure_ascii=False))
 
