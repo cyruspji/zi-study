@@ -123,6 +123,7 @@
     var arg = seg[3] || "";
     root.scrollTop = 0;
     if (view === "dictation") { arg ? startDictation(arg) : renderDictationIndex(); return; }
+    if (view === "radicals") { arg ? startRadical(arg) : renderRadicalIndex(); return; }
     if (view === "fix") { startFix(arg); return; }
     if (view === "build") { startBuild(arg); return; }
     if (view === "tests") { renderTests(); return; }
@@ -151,6 +152,7 @@
       fullExamCard() +
       '<div class="zl-grid">' +
         card("听写 · Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
+        card("偏旁 · Radical Exam", "You are given the parts and write the whole character on the pad. Every radical in the book, mixed or band by band.", "#/exam/radicals", (D.radicalPool || []).length + " characters") +
         card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
         card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
         card("模拟考试 · Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
@@ -348,6 +350,126 @@
     window.addEventListener("resize", size);
     padCleanup = function () { window.removeEventListener("resize", size); };
     return { redraw: redraw, size: size };
+  }
+
+  /* ------------------------------------------------------------- radical exam */
+  var K_RAD = "zi-lab-radicals";
+
+  function renderRadicalIndex() {
+    var pool = D.radicalPool || [];
+    var hist = read(K_RAD, {});
+    var scopes = [];
+    pool.forEach(function (it) { if (it.scope && scopes.indexOf(it.scope) < 0) scopes.push(it.scope); });
+    function meta(key, n) {
+      var h = hist[key];
+      return '<div class="zl-card__meta"><span class="zl-pill">' + n + ' characters</span>' +
+        (h ? '<span class="zl-pill ' + (h.best >= 90 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>' : "") +
+        '</div>';
+    }
+    var html = '<p class="zl-eyebrow">偏旁 · Radicals</p><h1>Radical exam</h1>' +
+      '<p>You are given the parts — for example 亻 + 尔 — and you write the whole character on the pad. The pinyin and the meaning sit underneath as a clue. Mixed practice shuffles every character in the book; the other cards go band by band, lesson by lesson.</p>' +
+      '<div class="zl-grid">' +
+      '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/radicals/mix"><h3>Mixed · all characters</h3>' +
+      '<p>All ' + pool.length + ' characters of the whole book, in random order.</p>' + meta("mix", pool.length) + '</a>';
+    scopes.forEach(function (sc) {
+      var n = pool.filter(function (it) { return it.scope === sc; }).length;
+      html += '<a class="zl-card zl-card--link" href="#/exam/radicals/' + encodeURIComponent(sc) + '">' +
+        '<h3>' + esc(sc) + '</h3><p>' + n + ' characters</p>' + meta(sc, n) + '</a>';
+    });
+    html += '</div><div class="zl-row"><a class="zl-btn" href="#/exam">Menu</a></div>';
+    body.innerHTML = html;
+  }
+
+  function startRadical(key) {
+    key = decodeURIComponent(key);
+    var pool = (D.radicalPool || []).filter(function (it) { return key === "mix" || it.scope === key; });
+    if (!pool.length) { renderRadicalIndex(); return; }
+    if (key === "mix") pool = shuffle(pool);
+    S.rad = { pool: pool, i: 0, hits: 0, missed: [], strokes: [], key: key,
+      title: key === "mix" ? "Mixed · all characters" : key, done: false };
+    renderRadical();
+  }
+
+  function renderRadical() {
+    cleanupPad();
+    var d = S.rad;
+    if (!d) { renderRadicalIndex(); return; }
+    if (d.done) return renderRadicalResult();
+    var it = d.pool[d.i];
+    var pct = Math.round((d.i / d.pool.length) * 100);
+    body.innerHTML =
+      '<p class="zl-eyebrow">' + esc(d.title) + ' · 偏旁</p>' +
+      '<h1>Character ' + (d.i + 1) + ' of ' + d.pool.length + '</h1>' +
+      '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="zl-card">' +
+        '<p class="zl-prompt">Which character is built from these parts? Write it on the pad.</p>' +
+        '<div class="zl-parts">' + it.parts.map(function (p) { return '<span lang="zh-CN">' + esc(p) + '</span>'; }).join('<i>+</i>') + '</div>' +
+        '<p class="zl-prompt"><b>' + esc(it.pinyin) + '</b> — ' + esc(it.en) + '</p>' +
+        '<div class="zl-pad"><div class="zl-pad__bg"></div><canvas id="rd-canvas"></canvas><span class="zl-pad__hint">write here</span></div>' +
+        '<div class="zl-row">' +
+          '<button class="zl-btn zl-btn--sm" id="rd-undo" type="button">Undo last stroke</button>' +
+          '<button class="zl-btn zl-btn--sm" id="rd-clear" type="button">Clear</button>' +
+          '<span class="zl__spacer"></span>' +
+          '<button class="zl-btn zl-btn--sm" id="rd-show" type="button">Show answer</button>' +
+        '</div>' +
+        '<div id="rd-answer" class="zl-feedback" hidden></div>' +
+      '</div>' +
+      '<div class="zl-row"><a class="zl-btn zl-btn--sm" href="#/exam/radicals">Radical exam menu</a></div>';
+
+    var pad = attachPad($("#rd-canvas", body), d.strokes);
+    $("#rd-undo", body).addEventListener("click", function () { d.strokes.pop(); pad.redraw(); });
+    $("#rd-clear", body).addEventListener("click", function () { d.strokes.length = 0; pad.redraw(); });
+    $("#rd-show", body).addEventListener("click", function () {
+      var box = $("#rd-answer", body);
+      if (!box.hidden) return;
+      box.hidden = false;
+      box.innerHTML =
+        '<strong>Answer</strong>' +
+        '<p class="zl-zh" lang="zh-CN">' + esc(it.char) + '</p>' +
+        '<p>' + esc(it.pinyin) + ' — ' + esc(it.en) + '</p>' +
+        (it.why ? '<p>' + esc(it.why) + '</p>' : "") +
+        '<div class="zl-row">' +
+          '<button class="zl-btn zl-btn--primary zl-btn--sm" id="rd-hit" type="button">I wrote it correctly</button>' +
+          '<button class="zl-btn zl-btn--sm" id="rd-miss" type="button">I missed it</button>' +
+        '</div>';
+      $("#rd-hit", body).addEventListener("click", function () { d.hits++; nextRadical(); });
+      $("#rd-miss", body).addEventListener("click", function () { d.missed.push(it.char); nextRadical(); });
+      if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function nextRadical() {
+    var d = S.rad;
+    d.i++;
+    d.strokes = [];
+    if (d.i >= d.pool.length) {
+      d.done = true;
+      var pct = Math.round((d.hits / d.pool.length) * 100);
+      var hist = read(K_RAD, {});
+      var prev = hist[d.key];
+      hist[d.key] = { best: prev ? Math.max(prev.best, pct) : pct, last: pct };
+      write(K_RAD, hist);
+      return renderRadicalResult();
+    }
+    renderRadical();
+  }
+
+  function renderRadicalResult() {
+    var d = S.rad;
+    var pct = Math.round((d.hits / d.pool.length) * 100);
+    body.innerHTML =
+      '<p class="zl-eyebrow">' + esc(d.title) + ' · result</p>' +
+      '<h1>' + pct + '% written correctly</h1>' +
+      '<div class="zl-card">' +
+        '<div class="zl-score"><strong>' + pct + '%</strong><span>' + d.hits + ' of ' + d.pool.length + ' characters</span></div>' +
+        (d.missed.length
+          ? '<p>Characters to write again:</p><p class="zl-q" lang="zh-CN">' + esc(d.missed.join(" ")) + '</p>'
+          : '<p>Every character written — try the mixed set or the next band.</p>') +
+      '</div>' +
+      '<div class="zl-row">' +
+        '<a class="zl-btn zl-btn--primary" href="#/exam/radicals/' + encodeURIComponent(d.key) + '">Practise again</a>' +
+        '<a class="zl-btn" href="#/exam/radicals">Radical exam menu</a>' +
+      '</div>';
   }
 
   /* -------------------------------------------------------- question rendering */

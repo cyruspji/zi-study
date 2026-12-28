@@ -190,6 +190,22 @@ def main():
         item.update({"scope": band_of(b)["scope"], "lessons": band_of(b)["lessons"], "_band": b})
         radical.setdefault(b, []).append(item)
 
+    # ---- radical handwriting pool: parts -> character, with a reading
+    gloss = getattr(rmod, "RADICAL_GLOSS", {})
+    radical_pool = []
+    for b in sorted(radical):
+        for it in radical[b]:
+            if it.get("mode") == "split":
+                parts = it["options"][it["answer"]].split("+")
+                char = it["char"]
+            else:
+                parts = it["parts"]
+                char = it["options"][it["answer"]]
+            py, _, en = gloss.get(char, "|").partition("|")
+            radical_pool.append({"parts": parts, "char": char, "pinyin": py, "en": en,
+                                 "why": it.get("why", ""), "scope": it["scope"],
+                                 "lessons": it["lessons"]})
+
     # ---- pinyin bank
     pmod = load("pinyin")
     pinyin = {}
@@ -454,6 +470,7 @@ def main():
         "vocab": vocab,
         "exams": exams,
         "extraExams": extra_exams,
+        "radicalPool": radical_pool,
         "fixPool": clean(fix_items),
         "buildPool": clean([x for lst in build_general.values() for x in lst] +
                            [x for lst in build_pattern.values() for x in lst]),
@@ -487,6 +504,7 @@ def main():
         "story_questions": [len(s["items"]) for s in data["stories"]],
         "story_lines": [len(s["lines"]) for s in data["stories"]],
         "extra_exams": [(e["id"], sum(len(x["items"]) for x in e["sections"])) for e in data["extraExams"]],
+        "radicalPool": len(data["radicalPool"]),
     }
     print(json.dumps(counts, ensure_ascii=False))
 
