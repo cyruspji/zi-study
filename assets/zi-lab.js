@@ -154,6 +154,7 @@
       fullExamCard() +
       '<div class="zl-grid">' +
         card("听写 · Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
+        card("dictate 2", "Type what you hear: pick a lesson, press play, then write the characters and the pinyin in the boxes and check yourself. No hints before you answer.", "#/dictation", "28 lessons · typed answers") +
         card("偏旁 · Radical Exam", "Only the radical is shown. Write a whole character that contains it on the pad, from memory, then check the radical really is one of its parts. Every radical in the book, mixed or band by band.", "#/exam/radicals", radGroups().length + " radicals") +
         card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
         card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
@@ -168,8 +169,8 @@
     var total = 0;
     pts.forEach(function (p) { total += p.items.length; });
     if (!pts.length) return "";
-    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar"><h3>گرامر · Grammar Lab</h3>' +
-      '<p>آموزش کامل گرامر هر درس با مثال، اشتباه‌های رایج و ' + total + ' تمرین: چهار گزینه‌ای، جای خالی، پیدا کردن اشتباه، ساختن جمله، درست/غلط و انتخاب جمله‌ی درست.</p>' +
+    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar"><h3>Grammar Lab</h3>' +
+      '<p>A full grammar explanation for every lesson with worked examples, the mistakes learners really make and ' + total + ' drills: multiple choice, fill in the blank, find the mistake, build the sentence, true or false and pick the correct sentence.</p>' +
       '<div class="zl-card__meta"><span class="zl-pill">' + pts.length + ' grammar lessons</span>' +
       '<span class="zl-pill">' + total + ' drills</span></div></a>';
   }
@@ -178,8 +179,8 @@
     if (!ts.length) return "";
     var total = 0, m = 0, c = 0;
     ts.forEach(function (t) { total += t.items.length; if (t.group === "measure") m++; else c++; });
-    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/measure"><h3>واحدهای شمارشی و پیش‌نیازها · Measure &amp; Collocation Lab</h3>' +
-      '<p>تمرین اختصاصی واحدهای شمارشی و لغات پیش‌نیاز: 打电话، 看电视، 看书، ورزش‌های دست و پا، 去/到 جایی، صحبت با کسی، قد و اندازه مثل ۱.۸۰米، وزن، سن، قیمت و بقیه ترکیب‌های ضروری — ' + total + ' تمرین در شش نوع سؤال.</p>' +
+    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/measure"><h3>Measure &amp; Collocation Lab</h3>' +
+      '<p>Focused drills on measure words and the words that go with them: 打电话, 看电视, 看书, sports with hands and feet, going to a place, talking with somebody, height like 1.80米, weight, age, price and the other combinations you need — ' + total + ' drills in six question types.</p>' +
       '<div class="zl-card__meta"><span class="zl-pill">' + m + ' measure topics</span>' +
       '<span class="zl-pill">' + c + ' collocation topics</span>' +
       '<span class="zl-pill">' + total + ' drills</span></div></a>';
@@ -1094,7 +1095,7 @@
     var html = '<p class="zl-eyebrow">' + esc(title) + '</p>' +
       '<h1>' + (kind === "fix" ? "Find the mistake" : "Build the sentence") + '</h1>' +
       '<p>' + esc(lead) + '</p>' +
-      fullExamCard('آزمون جامع کل کتاب · همه نوع سوال از همه‌ی درس‌ها') +
+      fullExamCard('Full-book exam · every question type from every lesson') +
       '<div class="zl-grid">';
     scopes.forEach(function (sc) {
       var n = pool.filter(function (it) { return it.scope === sc; }).length;
@@ -1184,12 +1185,12 @@
   /* -------------------------------------------------------------- grammar lab */
   var K_GRAM = "zi-lab-grammar";
   var GRAM_KINDS = [
-    ["mc", "Multiple choice", "چهار گزینه‌ای"],
-    ["fill", "Fill in the blank", "جای خالی"],
-    ["fix", "Find the mistake", "پیدا کردن اشتباه"],
-    ["build", "Build the sentence", "ساختن جمله"],
-    ["tf", "True or false", "درست یا غلط"],
-    ["pick", "Pick the correct sentence", "انتخاب جمله‌ی درست"],
+    ["mc", "Multiple choice"],
+    ["fill", "Fill in the blank"],
+    ["fix", "Find the mistake"],
+    ["build", "Build the sentence"],
+    ["tf", "True or false"],
+    ["pick", "Pick the correct sentence"],
   ];
   var GRAM_LABEL = {};
   GRAM_KINDS.forEach(function (k) { GRAM_LABEL[k[0]] = k[1]; });
@@ -1216,12 +1217,12 @@
     var hist = read(K_GRAM, {});
     var total = 0;
     pts.forEach(function (p) { total += p.items.length; });
-    var html = '<p class="zl-eyebrow">گرامر · Grammar Lab</p>' +
-      '<h1>آموزش و تمرین گرامر</h1>' +
+    var html = '<p class="zl-eyebrow">Grammar Lab</p>' +
+      '<h1>Grammar lessons and drills</h1>' +
       '<p>' + pts.length + ' grammar lessons and ' + total + ' drills. Every lesson opens with a full explanation, a structure box, the mistakes learners really make and worked examples with pinyin. Below that you get at least 100 drills in six shapes: multiple choice, typed blanks, error hunting, sentence building, true or false, and picking the correct sentence.</p>' +
       '<p>Pick a lesson, read the explanation first, then run the mixed set. When a lesson feels easy, run all of its drills or take the whole-book mixed set.</p>' +
       '<div class="zl-grid">' +
-        '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar/all/mix"><h3>کل کتاب · All lessons mixed</h3>' +
+        '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar/all/mix"><h3>All lessons mixed</h3>' +
         '<p>30 drills drawn from every grammar lesson, all six question types.</p>' +
         '<div class="zl-card__meta"><span class="zl-pill">30 questions</span>' + bestPill(hist["all|mix"]) + '</div></a>' +
       '</div>' +
@@ -1504,12 +1505,12 @@
     var hist = read(K_MEAS, {});
     var total = 0;
     ts.forEach(function (t) { total += t.items.length; });
-    var html = '<p class="zl-eyebrow">واحدهای شمارشی و پیش‌نیازها · Measure &amp; Collocation Lab</p>' +
-      '<h1>واحدهای شمارشی و لغات پیش‌نیاز</h1>' +
+    var html = '<p class="zl-eyebrow">Measure &amp; Collocation Lab</p>' +
+      '<h1>Measure words and essential collocations</h1>' +
       '<p>' + ts.length + ' topics and ' + total + ' drills. Every topic opens with the rule, a table of words to memorise, worked examples and the mistakes learners really make. Below that you get at least 100 drills in six shapes: multiple choice, typed blanks, error hunting, sentence building, true or false, and picking the correct sentence.</p>' +
       '<p>Measure words are drilled together with the nouns they count and the verb phrases that go with them: 打电话, 看电视, 看书, 打篮球, 踢足球, 去学校, 跟朋友聊天儿, 1.80米 = 一米八.</p>' +
       '<div class="zl-grid">' +
-        '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/measure/all/mix"><h3>همهٔ موضوع‌ها · All topics mixed</h3>' +
+        '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/measure/all/mix"><h3>All topics mixed</h3>' +
         '<p>30 drills drawn from every measure-word and collocation topic, all six question types.</p>' +
         '<div class="zl-card__meta"><span class="zl-pill">30 questions</span>' + bestPill(hist["all|mix"]) + '</div></a>' +
       '</div>';
@@ -1519,8 +1520,7 @@
       var out = '<h2>' + heading + '</h2><p>' + esc(sub) + '</p><div class="zl-grid">';
       list.forEach(function (t) {
         out += '<a class="zl-card zl-card--link" href="#/exam/measure/' + esc(t.id) + '">' +
-          '<h3>' + esc(t.fa) + '</h3>' +
-          '<p>' + esc(t.title) + '</p>' +
+          '<h3>' + esc(t.title) + '</h3>' +
           '<p class="zl-card__zh" lang="zh-CN">' + esc(t.chinese) + '</p>' +
           '<p>' + esc(t.summary) + '</p>' +
           '<div class="zl-card__meta"><span class="zl-pill">' + t.items.length + ' drills</span>' +
@@ -1528,9 +1528,9 @@
       });
       return out + '</div>';
     }
-    html += group("measure", "واحدهای شمارشی · Measure words",
+    html += group("measure", "Measure words",
       "Count people, things, machines, clothes, food, events, height, length, weight and price.");
-    html += group("collocation", "لغات و ترکیب‌های پیش‌نیاز · Essential collocations",
+    html += group("collocation", "Essential collocations",
       "Everyday actions, sports with hands and feet, going to a place, and talking with people.");
     html += '<div class="zl-row"><a class="zl-btn" href="#/exam">Menu</a></div>';
     body.innerHTML = html;
@@ -1628,7 +1628,7 @@
     var x = s.queue[s.i];
     var pct = Math.round((s.i / s.queue.length) * 100);
     body.innerHTML =
-      '<p class="zl-eyebrow">' + esc(x.point.fa) + ' · ' + esc(x.point.scope) + '</p>' +
+      '<p class="zl-eyebrow">' + esc(x.point.title) + ' · ' + esc(x.point.scope) + '</p>' +
       '<h1>Question ' + (s.i + 1) + ' of ' + s.queue.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="zl-card" id="zl-q"></div>' +
@@ -1696,7 +1696,7 @@
   }
 
   function fullExamCard(sub) {
-    return extraExamCard("full", "آزمون جامع کل کتاب · Full-book exam",
+    return extraExamCard("full", "Full-book exam",
       sub || "Every question type — radicals, pinyin, characters, measure words, grammar, sentence building, mistakes, patterns, reading and listening — from all 28 lessons in one paper.");
   }
 
@@ -1719,12 +1719,12 @@
     var html = '<p class="zl-eyebrow">模拟考试 · Mock exams</p><h1>' + D.exams.length + ' papers, ' + perPaper + ' questions each' + (extras.length ? ' + ' + extras.length + ' whole-book papers' : '') + '</h1>' +
       '<p>Every paper has ten parts: build characters from parts, write the pinyin, write the character from the pinyin, choose the measure word, choose the grammar word, build a sentence, find the mistake, build a sentence with a set pattern, read a story and answer, and listening. You see the explanation straight after each question.</p>';
     if (extras.length) {
-      html += '<h2>آزمون کل کتاب · Whole book</h2>' +
+      html += '<h2>Whole book</h2>' +
         '<p>These two papers take questions from every lesson (1–28) instead of one band: one covers all the question types, the other is reading only.</p><div class="zl-grid">';
       extras.forEach(function (ex) { html += examCard(ex, hist, "whole book", "zl-card--hero"); });
       html += '</div>';
     }
-    html += '<h2>آزمون‌های درسی · One paper per lesson band</h2><div class="zl-grid">';
+    html += '<h2>One paper per lesson band</h2><div class="zl-grid">';
     D.exams.forEach(function (ex) {
       html += examCard(ex, hist, "");
     });
@@ -1829,7 +1829,7 @@
   function renderStories() {
     var html = '<p class="zl-eyebrow">故事 · Stories</p><h1>Read with the words you know</h1>' +
       '<p>Each story only uses vocabulary up to its lesson, so you can read it without a dictionary.</p>' +
-      extraExamCard("reading", "آزمون داستان · Reading exam, whole book",
+      extraExamCard("reading", "Reading exam, whole book",
         "Eight stories, one from every lesson band, with four questions each — a full reading paper across the whole book.") +
       '<div class="zl-grid">';
     D.stories.forEach(function (st) {
