@@ -127,6 +127,7 @@
     if (view === "fix") { startFix(arg); return; }
     if (view === "build") { startBuild(arg); return; }
     if (view === "grammar") { arg ? (seg[4] ? startGrammar(arg, seg[4]) : renderGrammarLesson(arg)) : renderGrammarIndex(); return; }
+    if (view === "measure") { arg ? (seg[4] ? startMeasure(arg, seg[4]) : renderMeasureLesson(arg)) : renderMeasureIndex(); return; }
     if (view === "tests") { renderTests(); return; }
     if (view === "test") { startExam(arg); return; }
     if (view === "stories") { renderStories(); return; }
@@ -145,7 +146,7 @@
     body.innerHTML =
       '<p class="zl-eyebrow">Zi · Exam Lab</p>' +
       '<h1>练习与考试</h1>' +
-      '<p>Everything here is built from the ' + D.vocab.length + ' words in your course: handwriting dictation, error hunting, sentence building, ' + D.exams.length + ' mock exams, ' + D.stories.length + ' graded stories and a grammar lab with ' + (D.grammarLab || []).length + ' lessons.</p>' +
+      '<p>Everything here is built from the ' + D.vocab.length + ' words in your course: handwriting dictation, error hunting, sentence building, ' + D.exams.length + ' mock exams, ' + D.stories.length + ' graded stories, a grammar lab with ' + (D.grammarLab || []).length + ' lessons and a measure-word &amp; collocation lab with ' + (D.measureLab || []).length + ' topics.</p>' +
       '<div class="zl-card"><h3>Progress on this device</h3>' +
         '<p>' + (n ? "Mock exams finished: " + n + " of " + D.exams.length + " · average best score " + Math.round(avg / n) + "%" : "No mock exam finished yet.") + '</p>' +
         '<p>' + (Object.keys(dict).length ? "Dictation lessons practised: " + Object.keys(dict).length : "No dictation lesson practised yet.") + '</p>' +
@@ -157,6 +158,7 @@
         card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
         card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
         grammarCard() +
+        measureCard() +
         card("模拟考试 · Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
         card("故事 · Stories", D.stories.length + " stories that grow with your lessons, each with a glossary and questions.", "#/exam/stories", D.stories.length + " stories") +
       '</div>';
@@ -169,6 +171,17 @@
     return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar"><h3>گرامر · Grammar Lab</h3>' +
       '<p>آموزش کامل گرامر هر درس با مثال، اشتباه‌های رایج و ' + total + ' تمرین: چهار گزینه‌ای، جای خالی، پیدا کردن اشتباه، ساختن جمله، درست/غلط و انتخاب جمله‌ی درست.</p>' +
       '<div class="zl-card__meta"><span class="zl-pill">' + pts.length + ' grammar lessons</span>' +
+      '<span class="zl-pill">' + total + ' drills</span></div></a>';
+  }
+  function measureCard() {
+    var ts = D.measureLab || [];
+    if (!ts.length) return "";
+    var total = 0, m = 0, c = 0;
+    ts.forEach(function (t) { total += t.items.length; if (t.group === "measure") m++; else c++; });
+    return '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/measure"><h3>واحدهای شمارشی و پیش‌نیازها · Measure &amp; Collocation Lab</h3>' +
+      '<p>تمرین اختصاصی واحدهای شمارشی و لغات پیش‌نیاز: 打电话، 看电视، 看书، ورزش‌های دست و پا، 去/到 جایی، صحبت با کسی، قد و اندازه مثل ۱.۸۰米، وزن، سن، قیمت و بقیه ترکیب‌های ضروری — ' + total + ' تمرین در شش نوع سؤال.</p>' +
+      '<div class="zl-card__meta"><span class="zl-pill">' + m + ' measure topics</span>' +
+      '<span class="zl-pill">' + c + ' collocation topics</span>' +
       '<span class="zl-pill">' + total + ' drills</span></div></a>';
   }
   function card(title, desc, href, meta) {
@@ -1467,6 +1480,201 @@
       hooks.onAnswer && hooks.onAnswer(correct);
       if (hooks.onNext) nextButton(host, hooks, hooks.nextLabel);
     });
+  }
+
+  /* --------------------------------------------------- measure / collocation */
+  var K_MEAS = "zi-lab-measure";
+
+  function measureTopics() { return D.measureLab || []; }
+  function measureTopic(id) {
+    var found = null;
+    measureTopics().forEach(function (p) { if (p.id === id) found = p; });
+    return found;
+  }
+  function measureGroupLabel(g) { return g === "measure" ? "Measure words" : "Collocations"; }
+  function measureTableHTML(p) {
+    return '<div class="zl-mwtable">' + (p.table || []).map(function (r) {
+      return '<div class="zl-mwrow"><b lang="zh-CN">' + esc(r.head) + '</b><span>' + esc(r.body) + '</span></div>';
+    }).join("") + '</div>';
+  }
+
+  function renderMeasureIndex() {
+    var ts = measureTopics();
+    if (!ts.length) { renderHome(); return; }
+    var hist = read(K_MEAS, {});
+    var total = 0;
+    ts.forEach(function (t) { total += t.items.length; });
+    var html = '<p class="zl-eyebrow">واحدهای شمارشی و پیش‌نیازها · Measure &amp; Collocation Lab</p>' +
+      '<h1>واحدهای شمارشی و لغات پیش‌نیاز</h1>' +
+      '<p>' + ts.length + ' topics and ' + total + ' drills. Every topic opens with the rule, a table of words to memorise, worked examples and the mistakes learners really make. Below that you get at least 100 drills in six shapes: multiple choice, typed blanks, error hunting, sentence building, true or false, and picking the correct sentence.</p>' +
+      '<p>Measure words are drilled together with the nouns they count and the verb phrases that go with them: 打电话, 看电视, 看书, 打篮球, 踢足球, 去学校, 跟朋友聊天儿, 1.80米 = 一米八.</p>' +
+      '<div class="zl-grid">' +
+        '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/measure/all/mix"><h3>همهٔ موضوع‌ها · All topics mixed</h3>' +
+        '<p>30 drills drawn from every measure-word and collocation topic, all six question types.</p>' +
+        '<div class="zl-card__meta"><span class="zl-pill">30 questions</span>' + bestPill(hist["all|mix"]) + '</div></a>' +
+      '</div>';
+    function group(key, heading, sub) {
+      var list = ts.filter(function (t) { return t.group === key; });
+      if (!list.length) return "";
+      var out = '<h2>' + heading + '</h2><p>' + esc(sub) + '</p><div class="zl-grid">';
+      list.forEach(function (t) {
+        out += '<a class="zl-card zl-card--link" href="#/exam/measure/' + esc(t.id) + '">' +
+          '<h3>' + esc(t.fa) + '</h3>' +
+          '<p>' + esc(t.title) + '</p>' +
+          '<p class="zl-card__zh" lang="zh-CN">' + esc(t.chinese) + '</p>' +
+          '<p>' + esc(t.summary) + '</p>' +
+          '<div class="zl-card__meta"><span class="zl-pill">' + t.items.length + ' drills</span>' +
+          '<span class="zl-pill">' + esc(t.scope) + '</span>' + bestPill(hist[t.id + "|mix"]) + '</div></a>';
+      });
+      return out + '</div>';
+    }
+    html += group("measure", "واحدهای شمارشی · Measure words",
+      "Count people, things, machines, clothes, food, events, height, length, weight and price.");
+    html += group("collocation", "لغات و ترکیب‌های پیش‌نیاز · Essential collocations",
+      "Everyday actions, sports with hands and feet, going to a place, and talking with people.");
+    html += '<div class="zl-row"><a class="zl-btn" href="#/exam">Menu</a></div>';
+    body.innerHTML = html;
+  }
+
+  function renderMeasureLesson(id) {
+    id = decodeURIComponent(id);
+    if (id === "all") { startMeasure("all", "mix"); return; }
+    var p = measureTopic(id);
+    if (!p) { renderMeasureIndex(); return; }
+    var hist = read(K_MEAS, {});
+    var examples = p.examples.map(function (e) {
+      return '<div class="zl-mistake"><span class="zl-zh" lang="zh-CN">' + esc(e.zh) + '</span>' +
+        '<small>' + esc(e.pinyin) + '</small><small>' + esc(e.en) + '</small></div>';
+    }).join("");
+    var mistakes = p.mistakes.map(function (m) {
+      return '<div class="zl-mistake">' +
+        '<span class="zl-zh" lang="zh-CN"><span class="zl-x">✗</span> ' + esc(m.wrong) + '</span>' +
+        '<span class="zl-zh" lang="zh-CN"><span class="zl-v">✓</span> ' + esc(m.right) + '</span>' +
+        '<small>' + esc(m.why) + '</small></div>';
+    }).join("");
+    var kinds = GRAM_KINDS.map(function (k) {
+      var n = (p.counts || {})[k[0]] || 0;
+      if (!n) return "";
+      return '<a class="zl-btn" href="#/exam/measure/' + esc(p.id) + '/' + k[0] + '">' + esc(k[1]) + ' · ' + n + '</a>';
+    }).join("");
+    body.innerHTML =
+      '<p class="zl-eyebrow">' + esc(measureGroupLabel(p.group)) + ' · ' + esc(p.scope) + '</p>' +
+      '<h1>' + esc(p.title) + '</h1>' +
+      '<p class="zl-card__zh" lang="zh-CN">' + esc(p.chinese) + '</p>' +
+      '<div class="zl-card">' +
+        '<p class="zl-struct" lang="zh-CN">' + esc(p.rule) + '</p>' +
+        '<p>' + esc(p.summary) + '</p>' +
+        '<p>' + esc(p.explanation) + '</p>' +
+        '<ul class="zl-list">' + p.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+      '</div>' +
+      '<div class="zl-card"><h3>' + esc(p.tableTitle || "Words to memorise") + '</h3>' + measureTableHTML(p) + '</div>' +
+      '<div class="zl-card"><h3>Examples</h3>' + examples + '</div>' +
+      '<div class="zl-card"><h3>Common mistakes</h3>' + mistakes + '</div>' +
+      '<div class="zl-card zl-card--hero"><h3>Practice · ' + p.items.length + ' drills</h3>' +
+        '<p>Mixed sets pull every question type in turn. The single-type buttons drill one skill at a time.</p>' +
+        '<div class="zl-row" style="margin-top:12px">' +
+          '<a class="zl-btn zl-btn--primary" href="#/exam/measure/' + esc(p.id) + '/mix">Mixed · 20 questions</a>' +
+          '<a class="zl-btn" href="#/exam/measure/' + esc(p.id) + '/all">All ' + p.items.length + ' drills</a>' +
+          bestPill(hist[p.id + "|mix"]) +
+        '</div>' +
+        '<div class="zl-row" style="margin-top:10px">' + kinds + '</div>' +
+      '</div>' +
+      '<div class="zl-row"><a class="zl-btn zl-btn--sm" href="#/exam/measure">All topics</a>' +
+      '<a class="zl-btn zl-btn--sm" href="#/exam">Menu</a></div>';
+  }
+
+  function startMeasure(id, mode) {
+    id = decodeURIComponent(id || "all");
+    mode = mode || "mix";
+    var pool = [];
+    if (id === "all") {
+      measureTopics().forEach(function (p) {
+        p.items.forEach(function (it) { pool.push({ it: it, point: p }); });
+      });
+    } else {
+      var p = measureTopic(id);
+      if (!p) { renderMeasureIndex(); return; }
+      p.items.forEach(function (it) { pool.push({ it: it, point: p }); });
+    }
+    var queue;
+    if (mode === "all") queue = pool.slice();
+    else if (mode === "mix") queue = mixedDrills(pool, id === "all" ? 30 : 20);
+    else queue = pool.filter(function (x) { return x.it.kind === mode; });
+    if (!queue.length) { toast("No drills of that kind here."); renderMeasureIndex(); return; }
+    S.meas = { id: id, mode: mode, queue: queue, i: 0, right: 0, wrong: [] };
+    renderMeasureQ();
+  }
+
+  function measureHint(it, p) {
+    var en = it.en || "";
+    if (it.kind === "pick") return "";
+    if (it.kind === "build") return it.focus || "";
+    var mw = p.group === "measure";
+    if (it.kind === "mc") {
+      return (mw ? "Choose the measure word that fits the blank." : "Choose the word that completes the phrase.") +
+        (en ? " Meaning: " + en : "");
+    }
+    if (it.kind === "fill") {
+      return (mw ? "Type the missing measure word." : "Type the missing word or phrase.") +
+        (en ? " Meaning: " + en : "");
+    }
+    return en ? "Meaning: " + en : "";
+  }
+
+  function renderMeasureQ() {
+    var s = S.meas;
+    if (!s) { renderMeasureIndex(); return; }
+    if (s.i >= s.queue.length) return renderMeasureResult();
+    var x = s.queue[s.i];
+    var pct = Math.round((s.i / s.queue.length) * 100);
+    body.innerHTML =
+      '<p class="zl-eyebrow">' + esc(x.point.fa) + ' · ' + esc(x.point.scope) + '</p>' +
+      '<h1>Question ' + (s.i + 1) + ' of ' + s.queue.length + '</h1>' +
+      '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="zl-card" id="zl-q"></div>' +
+      '<div class="zl-row" style="margin-top:12px">' +
+      (s.id === "all" ? "" : '<a class="zl-btn zl-btn--sm" href="#/exam/measure/' + esc(s.id) + '">Back to the topic</a>') +
+      '<a class="zl-btn zl-btn--sm" href="#/exam/measure">All topics</a></div>';
+    mountQuestion($("#zl-q", body), {
+      kind: x.it.kind, item: x.it,
+      part: measureGroupLabel(x.point.group),
+      hint: measureHint(x.it, x.point),
+    }, {
+      nextLabel: s.i + 1 === s.queue.length ? "See my result" : "Next question",
+      onAnswer: function (c) { if (c) s.right++; else s.wrong.push(x.it); },
+      onNext: function () { s.i++; renderMeasureQ(); },
+    });
+  }
+
+  function renderMeasureResult() {
+    var s = S.meas;
+    var pct = Math.round((s.right / s.queue.length) * 100);
+    var key = s.id + "|" + s.mode;
+    var hist = read(K_MEAS, {});
+    var prev = hist[key];
+    hist[key] = { best: prev ? Math.max(prev.best, pct) : pct, last: pct };
+    write(K_MEAS, hist);
+    var missed = s.wrong.slice(0, 8).map(function (it) {
+      return '<div class="zl-mistake"><span class="zl-zh" lang="zh-CN">' + esc(drillText(it)) + '</span>' +
+        (it.en ? '<small>' + esc(it.en) + '</small>' : "") + '</div>';
+    }).join("");
+    var back = s.id === "all" ? "#/exam/measure" : "#/exam/measure/" + encodeURIComponent(s.id);
+    body.innerHTML =
+      '<p class="zl-eyebrow">Result</p>' +
+      '<h1>' + pct + '% correct</h1>' +
+      '<div class="zl-card">' +
+        '<div class="zl-score"><strong>' + s.right + '/' + s.queue.length + '</strong><span>drills</span></div>' +
+        '<p>' + (pct >= 85 ? "Very solid — try all the drills of this topic or move to the next one." :
+          pct >= 60 ? "Good base. Re-read the table and the mistakes, then run the set again." :
+          "Read the topic page again — the table, examples and tips carry the rule — then repeat the mixed set.") + '</p>' +
+      '</div>' +
+      (missed ? '<div class="zl-card"><h3>To review</h3>' + missed + '</div>' : "") +
+      '<div class="zl-row">' +
+        '<a class="zl-btn zl-btn--primary" href="#/exam/measure/' + esc(s.id) + '/' + esc(s.mode) + '">Again</a>' +
+        '<a class="zl-btn" href="' + esc(back) + '">The topic</a>' +
+        '<a class="zl-btn" href="#/exam/measure">All topics</a>' +
+        '<a class="zl-btn" href="#/exam">Menu</a>' +
+      '</div>';
   }
 
   /* -------------------------------------------------------------------- exams */

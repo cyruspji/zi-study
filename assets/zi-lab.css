@@ -254,3 +254,18 @@
 .zl-v { color: #44793f; font-weight: 700; margin-right: 4px; }
 .zl-mistake .zl-zh + .zl-zh { display: block; margin-top: 4px; }
 .zl-mistake .zl-zh + .zl-zh + small { margin-top: 6px; }
+/* measure & collocation lab */
+.zl-mwtable { display: grid; gap: 8px; margin-top: 10px; }
+.zl-mwrow {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+  padding: 9px 11px; border: 1px solid var(--color-line, #cfd8cb); border-radius: 5px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.zl-mwrow b {
+  flex: 0 0 auto; min-width: 64px; font-size: 21px; line-height: 1.2;
+  color: var(--color-accent, #b04a52); letter-spacing: 0.02em;
+}
+.zl-mwrow span { flex: 1 1 220px; font-size: 14px; line-height: 1.5; }
+@media (max-width: 520px) {
+  .zl-mwrow b { min-width: 52px; font-size: 19px; }
+}

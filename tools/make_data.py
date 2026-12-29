@@ -538,6 +538,23 @@ def main():
                 if not gp["counts"].get(kind):
                     errors.append("grammar point %s has no %s drills" % (gp["id"], kind))
 
+    # -------------------------------------------------------------- measure lab
+    measure_lab = []
+    if os.path.exists(os.path.join(CONTENT, "measure_lab.py")):
+        measure_lab = load("measure_lab").build()
+        ids = set()
+        for mp in measure_lab:
+            if mp["id"] in ids:
+                errors.append("duplicate measure topic id: %s" % mp["id"])
+            ids.add(mp["id"])
+            if mp["group"] not in ("measure", "collocation"):
+                errors.append("measure topic %s has a bad group" % mp["id"])
+            if len(mp["items"]) < 100:
+                errors.append("measure topic %s has only %d drills" % (mp["id"], len(mp["items"])))
+            for kind in ("mc", "fill", "fix", "build", "tf", "pick"):
+                if not mp["counts"].get(kind):
+                    errors.append("measure topic %s has no %s drills" % (mp["id"], kind))
+
     data = {
         "generated": "2026-12-25",
         "vocab": vocab,
@@ -550,6 +567,7 @@ def main():
                            [x for lst in build_pattern.values() for x in lst]),
         "stories": clean(stories),
         "grammarLab": grammar_lab,
+        "measureLab": measure_lab,
     }
 
     # ------------------------------------------------------------------ global checks
@@ -583,6 +601,7 @@ def main():
         "radicalGroups": [(g["radical"], len(g["chars"])) for g in data["radicalGroups"]],
         "grammar_points": len(data["grammarLab"]),
         "grammar_drills": [len(g["items"]) for g in data["grammarLab"]],
+        "measure_topics": [(m["id"], len(m["items"])) for m in data["measureLab"]],
     }
     print(json.dumps(counts, ensure_ascii=False))
 
