@@ -83,7 +83,7 @@
     root.innerHTML =
       '<div class="zl__bar">' +
         '<button class="zl-btn zl-btn--ghost" data-act="exit" aria-label="Leave the Exam Lab">✕</button>' +
-        '<span class="zl__brand">Exam Lab<small>练习 · 考试</small></span>' +
+        '<span class="zl__brand">Exam Lab<small>practice &amp; exams</small></span>' +
         '<span class="zl__spacer"></span>' +
         '<button class="zl-btn zl-btn--sm" data-act="menu">Menu</button>' +
       '</div>' +
@@ -145,7 +145,7 @@
     var perPaper = D.exams.length ? flattenExam(D.exams[0]).length : 0;
     body.innerHTML =
       '<p class="zl-eyebrow">Zi · Exam Lab</p>' +
-      '<h1>练习与考试</h1>' +
+      '<h1>Practice and exams</h1>' +
       '<p>Everything here is built from the ' + D.vocab.length + ' words in your course: handwriting dictation, error hunting, sentence building, ' + D.exams.length + ' mock exams, ' + D.stories.length + ' graded stories, a grammar lab with ' + (D.grammarLab || []).length + ' lessons and a measure-word &amp; collocation lab with ' + (D.measureLab || []).length + ' topics.</p>' +
       '<div class="zl-card"><h3>Progress on this device</h3>' +
         '<p>' + (n ? "Mock exams finished: " + n + " of " + D.exams.length + " · average best score " + Math.round(avg / n) + "%" : "No mock exam finished yet.") + '</p>' +
@@ -153,15 +153,15 @@
       '</div>' +
       fullExamCard() +
       '<div class="zl-grid">' +
-        card("听写 · Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
+        card("Handwriting Dictation", "Listen to each word, then write it on the pad with your finger or stylus. No typing.", "#/exam/dictation", "28 lessons · slow audio") +
         card("dictate 2", "Type what you hear: pick a lesson, press play, then write the characters and the pinyin in the boxes and check yourself. No hints before you answer.", "#/dictation", "28 lessons · typed answers") +
-        card("偏旁 · Radical Exam", "Only the radical is shown. Write a whole character that contains it on the pad, from memory, then check the radical really is one of its parts. Every radical in the book, mixed or band by band.", "#/exam/radicals", radGroups().length + " radicals") +
-        card("找错改错 · Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
-        card("连词成句 · Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
+        card("Radical Exam", "Only the radical is shown. Write a whole character that contains it on the pad, from memory, then check the radical really is one of its parts. Every radical in the book, mixed or band by band.", "#/exam/radicals", radGroups().length + " radicals") +
+        card("Find the Mistake", "Sentences with one wrong word or two words swapped. Longer sentences, one grammar trap each.", "#/exam/fix", D.fixPool.length + " sentences") +
+        card("Build Sentences", "Scrambled sentences with the grammar pattern named, so you practise structures, not just words.", "#/exam/build", D.buildPool.length + " sentences") +
         grammarCard() +
         measureCard() +
-        card("模拟考试 · Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
-        card("故事 · Stories", D.stories.length + " stories that grow with your lessons, each with a glossary and questions.", "#/exam/stories", D.stories.length + " stories") +
+        card("Mock Exams", D.exams.length + " papers, " + perPaper + " questions each: characters from parts, pinyin, characters from pinyin, measure words, grammar, sentence building, error hunting, grammar patterns, reading and listening.", "#/exam/tests", D.exams.length + " papers · " + (D.exams.length * perPaper) + " questions") +
+        card("Stories", D.stories.length + " stories that grow with your lessons, each with a glossary and questions.", "#/exam/stories", D.stories.length + " stories") +
       '</div>';
   }
   function grammarCard() {
@@ -193,7 +193,7 @@
   /* --------------------------------------------------------------- dictation */
   function renderDictationIndex() {
     var hist = read(K_DICT, {});
-    var html = '<p class="zl-eyebrow">听写 · Dictation</p><h1>Handwriting dictation</h1>' +
+    var html = '<p class="zl-eyebrow">Dictation</p><h1>Handwriting dictation</h1>' +
       '<p>Listen, write the word on the pad, then check yourself. Use the speed buttons if the voice is too fast — 0.4× and 0.5× give you time to write.</p>' +
       '<div class="zl-grid">' +
       '<a class="zl-card zl-card--link" href="#/exam/dictation/mix"><h3>Mixed practice</h3><p>12 random words from the whole course.</p>' +
@@ -229,7 +229,7 @@
     var w = d.words[d.i];
     var pct = Math.round((d.i / d.words.length) * 100);
     body.innerHTML =
-      '<p class="zl-eyebrow">' + esc(d.title) + ' · 听写</p>' +
+      '<p class="zl-eyebrow">' + esc(d.title) + ' · Dictation</p>' +
       '<h1>Word ' + (d.i + 1) + ' of ' + d.words.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="zl-card">' +
@@ -535,7 +535,7 @@
         (h ? '<span class="zl-pill ' + (h.best >= 90 ? "zl-pill--good" : h.best >= 60 ? "zl-pill--mid" : "zl-pill--low") + '">best ' + h.best + '%</span>' : "") +
         '</div>';
     }
-    var html = '<p class="zl-eyebrow">偏旁 · Radicals</p><h1>Radical exam</h1>' +
+    var html = '<p class="zl-eyebrow">Radicals</p><h1>Radical exam</h1>' +
       '<p>Only the radical is shown — one character, on its own. Write a whole character that contains it on the pad, from memory, then check the answer: every character in your book with that radical is listed with its parts, so you can see whether the radical really was inside the character you wrote. Mixed practice walks through every radical in the book; the other cards go band by band, lesson by lesson.</p>' +
       '<div class="zl-grid">' +
       '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/radicals/mix"><h3>Mixed · all radicals</h3>' +
@@ -571,7 +571,7 @@
     var g = d.pool[d.i];
     var pct = Math.round((d.i / d.pool.length) * 100);
     body.innerHTML =
-      '<p class="zl-eyebrow">' + esc(d.title) + ' · 偏旁</p>' +
+      '<p class="zl-eyebrow">' + esc(d.title) + ' · Radicals</p>' +
       '<h1>Radical ' + (d.i + 1) + ' of ' + d.pool.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="zl-card" id="rd-card"></div>' +
@@ -1031,7 +1031,7 @@
         '<p class="zl-prompt">' + esc(item.en || "") + '</p>';
     host.innerHTML = qHeader(q) + head +
       '<div class="zl-row" style="margin-top:10px">' +
-        '<input class="zl-input zl-input--zh" id="hz-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入汉字" aria-label="Character answer">' +
+        '<input class="zl-input zl-input--zh" id="hz-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the character" aria-label="Character answer">' +
         '<button class="zl-btn zl-btn--primary" id="hz-check" type="button">Check</button>' +
       '</div>' +
       '<div class="zl-pad zl-pad--sm"><div class="zl-pad__bg"></div><canvas id="hz-canvas"></canvas><span class="zl-pad__hint">or write it with your finger</span></div>' +
@@ -1088,7 +1088,7 @@
     var pool = kind === "fix" ? D.fixPool : D.buildPool;
     var scopes = [];
     pool.forEach(function (it) { if (it.scope && scopes.indexOf(it.scope) < 0) scopes.push(it.scope); });
-    var title = kind === "fix" ? "找错改错 · Find the mistake" : "连词成句 · Build the sentence";
+    var title = kind === "fix" ? "Find the mistake" : "Build the sentence";
     var lead = kind === "fix"
       ? "Every sentence has one wrong word or two words in the wrong order. Pick a lesson band, or run the whole bank."
       : "Put the chunks in order to build a full sentence. Each one practises a grammar point, and the answer line explains it.";
@@ -1127,7 +1127,7 @@
     var q = s.queue[s.i];
     var pct = Math.round((s.i / s.queue.length) * 100);
     body.innerHTML =
-      '<p class="zl-eyebrow">找错改错 · Find the mistake</p>' +
+      '<p class="zl-eyebrow">Find the mistake</p>' +
       '<h1>' + (s.i + 1) + ' of ' + s.queue.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="zl-card" id="zl-q"></div>';
@@ -1155,7 +1155,7 @@
     var q = s.queue[s.i];
     var pct = Math.round((s.i / s.queue.length) * 100);
     body.innerHTML =
-      '<p class="zl-eyebrow">连词成句 · Build the sentence</p>' +
+      '<p class="zl-eyebrow">Build the sentence</p>' +
       '<h1>' + (s.i + 1) + ' of ' + s.queue.length + '</h1>' +
       '<div class="zl-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="zl-card" id="zl-q"></div>';
@@ -1261,7 +1261,7 @@
       return '<a class="zl-btn" href="#/exam/grammar/' + esc(p.id) + '/' + k[0] + '">' + esc(k[1]) + ' · ' + n + '</a>';
     }).join("");
     body.innerHTML =
-      '<p class="zl-eyebrow">' + esc(p.book) + ' · ' + esc(p.scope) + ' · 语法</p>' +
+      '<p class="zl-eyebrow">' + esc(p.book) + ' · ' + esc(p.scope) + ' · Grammar</p>' +
       '<h1>' + esc(p.title) + '</h1>' +
       '<p class="zl-card__zh" lang="zh-CN">' + esc(p.chinese) + '</p>' +
       '<div class="zl-card">' +
@@ -1406,7 +1406,7 @@
     host.innerHTML = qHeader(q) +
       '<div class="zl-q zl-q--sent" lang="zh-CN">' + esc(item.zh).replace(/___/g, '<span class="zl-blank"></span>') + '</div>' +
       '<div class="zl-row" style="margin-top:10px">' +
-        '<input class="zl-input zl-input--zh" id="fl-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填写词语" aria-label="Missing word">' +
+        '<input class="zl-input zl-input--zh" id="fl-in" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word" aria-label="Missing word">' +
         '<button class="zl-btn zl-btn--primary" id="fl-check" type="button">Check</button>' +
       '</div>' +
       '<p class="zl-hintline">Type the Chinese word. Pinyin (shi or shì) is accepted as well.</p>' +
@@ -1716,7 +1716,7 @@
     var hist = read(K_EXAM, {});
     var perPaper = D.exams.length ? flattenExam(D.exams[0]).length : 0;
     var extras = D.extraExams || [];
-    var html = '<p class="zl-eyebrow">模拟考试 · Mock exams</p><h1>' + D.exams.length + ' papers, ' + perPaper + ' questions each' + (extras.length ? ' + ' + extras.length + ' whole-book papers' : '') + '</h1>' +
+    var html = '<p class="zl-eyebrow">Mock exams</p><h1>' + D.exams.length + ' papers, ' + perPaper + ' questions each' + (extras.length ? ' + ' + extras.length + ' whole-book papers' : '') + '</h1>' +
       '<p>Every paper has ten parts: build characters from parts, write the pinyin, write the character from the pinyin, choose the measure word, choose the grammar word, build a sentence, find the mistake, build a sentence with a set pattern, read a story and answer, and listening. You see the explanation straight after each question.</p>';
     if (extras.length) {
       html += '<h2>Whole book</h2>' +
@@ -1827,7 +1827,7 @@
 
   /* ------------------------------------------------------------------- stories */
   function renderStories() {
-    var html = '<p class="zl-eyebrow">故事 · Stories</p><h1>Read with the words you know</h1>' +
+    var html = '<p class="zl-eyebrow">Stories</p><h1>Read with the words you know</h1>' +
       '<p>Each story only uses vocabulary up to its lesson, so you can read it without a dictionary.</p>' +
       extraExamCard("reading", "Reading exam, whole book",
         "Eight stories, one from every lesson band, with four questions each — a full reading paper across the whole book.") +
@@ -1847,7 +1847,7 @@
     D.stories.forEach(function (s) { if (s.id === id) st = s; });
     if (!st) { renderStories(); return; }
     body.innerHTML =
-      '<p class="zl-eyebrow">故事 · ' + esc(st.scope) + '</p>' +
+      '<p class="zl-eyebrow">Stories · ' + esc(st.scope) + '</p>' +
       '<h1 lang="zh-CN">' + esc(st.title) + '</h1>' +
       '<p>' + esc(st.english) + '</p>' +
       '<div class="zl-card">' +
