@@ -1219,7 +1219,7 @@
     pts.forEach(function (p) { total += p.items.length; });
     var html = '<p class="zl-eyebrow">Grammar Lab</p>' +
       '<h1>Grammar lessons and drills</h1>' +
-      '<p>' + pts.length + ' grammar lessons and ' + total + ' drills. Every lesson opens with a full explanation, a structure box, the mistakes learners really make and worked examples with pinyin. Below that you get at least 100 drills in six shapes: multiple choice, typed blanks, error hunting, sentence building, true or false, and picking the correct sentence.</p>' +
+      '<p>' + pts.length + ' grammar lessons and ' + total + ' drills — one grammar point for every lesson of the book, Lesson 1 to Lesson 28. Every lesson opens with a full explanation, a structure box, the mistakes learners really make and worked examples with pinyin. Below that you get at least 100 drills in six shapes: multiple choice, typed blanks, error hunting, sentence building, true or false, and picking the correct sentence.</p>' +
       '<p>Pick a lesson, read the explanation first, then run the mixed set. When a lesson feels easy, run all of its drills or take the whole-book mixed set.</p>' +
       '<div class="zl-grid">' +
         '<a class="zl-card zl-card--link zl-card--hero" href="#/exam/grammar/all/mix"><h3>All lessons mixed</h3>' +
