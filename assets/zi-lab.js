@@ -110,7 +110,7 @@
       render(p);
     } else {
       if (!root.hidden) { stopSpeech(); cleanupPad(); root.hidden = true; document.documentElement.style.overflow = ""; }
-      if (!APP_ROUTES[p] && p.indexOf("/speaking") !== 0) location.replace("#/");
+      if (!APP_ROUTES[p] && p.indexOf("/speaking") !== 0 && p.indexOf("/listening") !== 0) location.replace("#/");
     }
   }
   function cleanupPad() { if (padCleanup) { try { padCleanup(); } catch (e) {} padCleanup = null; } }
